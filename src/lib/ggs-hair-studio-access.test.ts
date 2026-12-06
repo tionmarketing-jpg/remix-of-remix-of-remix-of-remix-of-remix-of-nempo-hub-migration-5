@@ -4,9 +4,11 @@ import { jawabanGgs } from "./ggs-hair-studio-api";
 import { KLIEN_NEMPO, KLIEN_TAMPIL } from "@/data/client-access";
 
 describe("GGS Hair Studio access", () => {
-  it("opens without any password", async () => {
+  it("opens without any password and always fetches the current page", async () => {
     const res = await ggsHairStudioPage(new Request("http://x/ggs-hair-studio/products"));
     expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("vercel-cdn-cache-control")).toBe("no-store");
   });
   it("serves the studio's services and products, and refuses bookings honestly", () => {
     expect((jawabanGgs("GET", "services").body as unknown[]).length).toBeGreaterThan(0);

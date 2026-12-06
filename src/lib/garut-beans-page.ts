@@ -2,6 +2,7 @@ import { GARUT_BEANS_HTML } from "@/lib/garut-beans-shell";
 import { NAMA_KUKI, bacaKuki, halamanKataSandi, jalurAman } from "@/lib/garut-beans-gate";
 import { tambahPatchGarutBeans } from "@/lib/garut-beans-patch";
 import { seoBrandHtml } from "@/lib/seo-brand";
+import { NO_STORE_HEADERS } from "@/lib/fresh-content";
 
 const HALAMAN = seoBrandHtml(tambahPatchGarutBeans(GARUT_BEANS_HTML));
 
@@ -15,11 +16,11 @@ export async function garutBeansPage(request: Request): Promise<Response> {
   const { cocokkanTokenGarutBeans } = await import("./garut-beans-access.server");
   if (token && (await cocokkanTokenGarutBeans(token))) {
     return new Response(HALAMAN, {
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+      headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
     });
   }
   return new Response(halamanKataSandi(jalurAman(new URL(request.url).pathname)), {
     status: 401,
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
   });
 }

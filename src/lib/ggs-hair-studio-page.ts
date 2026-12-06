@@ -1,4 +1,5 @@
 import { GGS_HTML } from "@/lib/ggs-hair-studio-shell";
+import { NO_STORE_HEADERS } from "@/lib/fresh-content";
 
 /** Link-preview tags that need the site's own address (absolute image and page URLs). */
 export function ggsShareTags(request: Request): string {
@@ -27,6 +28,6 @@ export async function ggsHairStudioPage(request: Request): Promise<Response> {
   // GGS is a standalone brand: never append or substitute Nempo's search/share identity.
   const html = GGS_HTML.replace("</head>", `  ${ggsShareTags(request)}\n  </head>`);
   return new Response(html, {
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+    headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
   });
 }
