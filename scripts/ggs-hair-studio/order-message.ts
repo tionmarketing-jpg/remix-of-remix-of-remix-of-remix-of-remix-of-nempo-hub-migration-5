@@ -22,6 +22,8 @@ export type GgsOrder = {
   /** Schedule taps: the day and hour are already picked, so the form opens filled in. */
   date?: string;
   time?: string;
+  /** Recommendation notes are carried into the shared form for the customer to review. */
+  notes?: string;
   /** Home Service requests: the visit is at the customer's address. */
   homeService?: boolean;
   /** No fixed price (hair treatment, barber visits): the admin quotes on WhatsApp. */
@@ -69,7 +71,7 @@ export const emptyOrderFields = (order: GgsOrder): GgsOrderFields => ({
   place: order.homeService ? 'rumah' : 'studio',
   address: '',
   quantity: 1,
-  notes: '',
+  notes: order.notes ?? '',
 });
 
 /** "Jumat, 20 November 2026" for a YYYY-MM-DD date, or null when the date does not exist. */

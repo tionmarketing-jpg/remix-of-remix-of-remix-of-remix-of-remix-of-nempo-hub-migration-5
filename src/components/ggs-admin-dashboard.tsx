@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { rekapPenjualanGgs } from "@/lib/ggs-admin.functions";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { dashboardPenjualan, periodeDashboard, rupiah, type PeriodeDashboard, namaStafGgs } from "@/lib/ggs-kasir";
 import { jakartaToday } from "../../scripts/ggs-hair-studio/diskon";
 
@@ -37,7 +38,7 @@ export function DashboardGgs() {
     setRentang(next.from <= next.to ? next : patch.from ? { from: next.from, to: next.from } : { from: next.to, to: next.to });
   };
 
-  const q = useQuery({ queryKey: ["ggs-sales", "rekap", rentang.from, rentang.to], queryFn: () => rekap({ data: rentang }), refetchInterval: 30000 });
+  const q = useQuery({ queryKey: ["ggs-sales", "rekap", rentang.from, rentang.to], queryFn: () => rekap({ data: rentang }), refetchInterval: 30000, ...GGS_ADMIN_QUERY });
   const sales = useMemo(() => (q.data ?? []).filter((s) => filter === "semua" || s.studio === filter), [q.data, filter]);
   const d = useMemo(() => dashboardPenjualan(sales, rentang.from, rentang.to), [sales, rentang]);
   const puncak = Math.max(1, ...d.grafik.map((g) => g.pria + g.wanita));
@@ -68,7 +69,7 @@ export function DashboardGgs() {
         </div>
       </div>
 
-      {q.isError ? <p role="alert" className="mt-5 text-sm">Transaksi belum bisa dimuat. Muat ulang halaman.</p> : q.isLoading ? <p className="mt-5 text-sm">Memuat…</p> : (
+      {q.isError ? <div role="alert" className="mt-5 flex flex-wrap items-center gap-3 text-sm"><span>Transaksi belum bisa dimuat.</span><button type="button" className="font-semibold underline" onClick={() => void q.refetch()}>Coba lagi</button></div> : q.isLoading ? <p className="mt-5 text-sm">Memuat…</p> : (
         <>
           <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[

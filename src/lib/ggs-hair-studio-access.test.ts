@@ -24,6 +24,13 @@ describe("GGS Hair Studio access", () => {
     expect(KLIEN_TAMPIL.map((k) => k.slug)).toContain("ggs-hair-studio");
     expect(KLIEN_TAMPIL.every((k) => !k.sembunyi)).toBe(true);
   });
+  it("gives the recommendation page its own search and sharing identity", async () => {
+    const html = await (await ggsHairStudioPage(new Request("https://nempogarut.com/ggs-hair-studio/rekomendasi"))).text();
+    expect(html).toContain("<title>Rekomendasi Perawatan — GGS Hair Studio</title>");
+    expect(html).toContain('property="og:title" content="Rekomendasi Perawatan — GGS Hair Studio"');
+    expect(html).toContain('name="description" content="Ceritakan kebutuhan perawatanmu dan dapatkan rekomendasi layanan, karyawan GGS, serta jam yang tersedia untuk dibooking."');
+    expect(html).toContain('property="og:image" content="https://nempogarut.com/ggs-hair-studio/og-image.jpg"');
+  });
   it("link previews show the GGS share image at the site's own full address", async () => {
     const html = await (await ggsHairStudioPage(new Request("https://nempogarut.com/ggs-hair-studio/products"))).text();
     expect(html).toContain('<meta property="og:image" content="https://nempogarut.com/ggs-hair-studio/og-image.jpg" />');

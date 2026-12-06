@@ -26,7 +26,21 @@ export function ggsShareTags(request: Request): string {
  */
 export async function ggsHairStudioPage(request: Request): Promise<Response> {
   // GGS is a standalone brand: never append or substitute Nempo's search/share identity.
-  const html = GGS_HTML.replace("</head>", `  ${ggsShareTags(request)}\n  </head>`);
+  const url = new URL(request.url);
+  const recommendation = url.pathname.replace(/\/$/, "").endsWith("/rekomendasi");
+  const title = recommendation ? "Rekomendasi Perawatan — GGS Hair Studio" : "GGS Hair Studio — Potongan, Warna, dan Perawatan";
+  const description = recommendation
+    ? "Ceritakan kebutuhan perawatanmu dan dapatkan rekomendasi layanan, karyawan GGS, serta jam yang tersedia untuk dibooking."
+    : "Ceritakan gaya rambut yang kamu inginkan. GGS Hair Studio membantu memilih potongan, warna, dan perawatan yang sesuai.";
+  const shell = recommendation ? GGS_HTML
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(" \/>)/, `$1${description}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(" \/>)/, `$1${title}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, `$1${description}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${title}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${description}$2`)
+    : GGS_HTML;
+  const html = shell.replace("</head>", `  ${ggsShareTags(request)}\n  </head>`);
   return new Response(html, {
     headers: { "content-type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
   });

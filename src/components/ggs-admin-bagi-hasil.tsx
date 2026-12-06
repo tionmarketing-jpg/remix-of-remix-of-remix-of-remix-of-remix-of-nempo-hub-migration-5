@@ -8,6 +8,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Studio } from "@/components/ggs-admin-kasir";
 import { rekapPenjualanGgs, ubahBagiHasilGgs } from "@/lib/ggs-admin.functions";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { bagiHasil, hitungUlangBagiHasil, periodeDashboard, rekapBagiHasil, rupiah, type GgsSale, type GgsShare, type PeriodeDashboard, namaStafGgs } from "@/lib/ggs-kasir";
 import { formatWaktuTransaksi } from "@/lib/ggs-transaksi";
 import { jakartaToday } from "../../scripts/ggs-hair-studio/diskon";
@@ -77,7 +78,7 @@ export function BagiHasilGgs({ studio }: { studio: Studio }) {
   const [periode, setPeriode] = useState<PeriodeDashboard>("hari");
   const [cari, setCari] = useState("");
   const { from, to } = periodeDashboard(periode, jakartaToday());
-  const q = useQuery({ queryKey: ["ggs-sales", "bagi-hasil", from, to], queryFn: () => rekap({ data: { from, to } }), refetchInterval: 60000 });
+  const q = useQuery({ queryKey: ["ggs-sales", "bagi-hasil", from, to], queryFn: () => rekap({ data: { from, to } }), refetchInterval: 60000, ...GGS_ADMIN_QUERY });
   const r = rekapBagiHasil((q.data ?? []).filter((s) => s.studio === studio));
   const tampil = r.staf.filter((s) => namaStaf(s.staffId).toLowerCase().includes(cari.trim().toLowerCase()));
 
@@ -93,7 +94,7 @@ export function BagiHasilGgs({ studio }: { studio: Studio }) {
         <div className="relative min-w-0"><Search className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input aria-label="Cari bagi hasil karyawan" placeholder="Cari nama karyawan…" value={cari} onChange={(e) => setCari(e.target.value)} className="h-10 bg-card pl-9" /></div>
         <Button type="button" variant="outline" size="icon" title="Segarkan bagi hasil" aria-label="Segarkan bagi hasil" disabled={q.isFetching} onClick={() => void q.refetch()}><RefreshCw className={q.isFetching ? "animate-spin motion-reduce:animate-none" : ""} /></Button>
       </div>
-      {q.isLoading ? <p>Memuat…</p> : q.isError ? <p role="alert">Data belum bisa dimuat. Muat ulang halaman.</p> : (
+      {q.isLoading ? <p>Memuat…</p> : q.isError ? <div role="alert" className="flex flex-wrap items-center gap-3 text-sm"><span>Data belum bisa dimuat.</span><button type="button" className="font-semibold underline" onClick={() => void q.refetch()}>Coba lagi</button></div> : (
         <>
           <dl className="grid gap-2 sm:grid-cols-3" data-testid="bagi-ringkasan">
             {[["Total tagihan pelanggan", rupiah(r.omzet)], ["Bagian karyawan", rupiah(r.bagian)], ["Untuk studio", rupiah(r.studio)]].map(([label, value]) => (

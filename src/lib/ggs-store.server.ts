@@ -246,3 +246,53 @@ export async function receiveBlobBooking(token: string, booking: GgsBooking, ipH
   if (error) throw error;
   return true;
 }
+
+/** Five AI recommendations per visitor per 15 minutes, separately from the booking allowance. */
+export async function consumeBlobRecommendationLimit(token: string, ipHash: string, now = Date.now()) {
+  const driver = await blobDriver(token);
+  let allowed = false;
+  await mutate(driver, 'recommendation_limits', ipHash, old => {
+    const hits = Array.isArray(old?.['hits']) ? old['hits'].filter((time): time is number => typeof time === 'number' && time > now - 15 * 60 * 1000) : [];
+    if (hits.length >= 5) { allowed = false; return null; }
+    allowed = true;
+    return { hits: [...hits, now] };
+  });
+  return allowed;
+}
+
+async function countBlobRecords(token: string, table: 'ggs_cms' | 'ggs_sales') {
+  const blob = await import('@vercel/blob');
+  let count = 0;
+  let cursor: string | undefined;
+  do {
+    const result = await blob.list({ token, prefix: `ggs/v1/${table}/`, limit: 1000, ...(cursor ? { cursor } : {}) });
+    count += result.blobs.length;
+    cursor = result.hasMore ? result.cursor : undefined;
+  } while (cursor);
+  return count;
+}
+
+/** Storage health uses counts and metadata only, never downloads every booking or sale. */
+export async function ggsStorageCounts(token: string | undefined) {
+  if (token) {
+    const [cms, penjualan] = await Promise.all([countBlobRecords(token, 'ggs_cms'), countBlobRecords(token, 'ggs_sales')]);
+    const booking = (await import('@vercel/blob')).list;
+    let bookingCount = 0;
+    let cursor: string | undefined;
+    do {
+      const result = await booking({ token, prefix: 'ggs/v1/ggs_cms/booking%3A', limit: 1000, ...(cursor ? { cursor } : {}) });
+      bookingCount += result.blobs.length;
+      cursor = result.hasMore ? result.cursor : undefined;
+    } while (cursor);
+    return { pengaturan: cms - bookingCount, booking: bookingCount, penjualan };
+  }
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const [cms, booking, sales] = await Promise.all([
+    supabaseAdmin.from('ggs_cms').select('key', { count: 'exact', head: true }),
+    supabaseAdmin.from('ggs_cms').select('key', { count: 'exact', head: true }).like('key', 'booking:%'),
+    supabaseAdmin.from('ggs_sales').select('id', { count: 'exact', head: true }),
+  ]);
+  if (cms.error || booking.error || sales.error) throw new Error(errorMessage);
+  const bookingCount = booking.count ?? 0;
+  return { pengaturan: (cms.count ?? 0) - bookingCount, booking: bookingCount, penjualan: sales.count ?? 0 };
+}

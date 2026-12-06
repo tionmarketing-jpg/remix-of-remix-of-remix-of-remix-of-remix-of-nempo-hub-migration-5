@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ggsScheduleSchema, ggsDiscountListSchema } from "@/lib/ggs-cms";
 import { jakartaToday } from "../../scripts/ggs-hair-studio/diskon";
 import { rupiah } from "@/lib/ggs-kasir";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { Label } from "@/components/ui/label";
 import type { GgsCmsSave } from "@/lib/ggs-cms";
 import { KasirGgs, type Studio } from "@/components/ggs-admin-kasir";
@@ -115,7 +116,7 @@ function EditorGgs() {
   const [open, setOpen] = useState(false); // phone and tablet drawer
   const [sembunyi, setSembunyi] = useState(false); // wide screens: sidebar tucked away for more room
   const toggleMenu = () => (window.matchMedia("(min-width: 1024px)").matches ? setSembunyi((v) => !v) : setOpen((v) => !v));
-  const q = useQuery({ queryKey: ["ggs-cms"], queryFn: () => muat() });
+  const q = useQuery({ queryKey: ["ggs-cms"], queryFn: () => muat(), ...GGS_ADMIN_QUERY });
   async function logout() { await keluar(); await router.invalidate(); }
   const row = (key: string) => q.data?.find((r) => r.key === key);
   const diskon = row("diskon") ? (JSON.parse(row("diskon")!.data) as Diskon[]) : (bawaanDiskon as Diskon[]);
@@ -196,7 +197,8 @@ function EditorGgs() {
               </button>
             ))}
           </div>
-          {tab === "booking" || tab === "home-service" ? <BookingGgs key={tab + studio} studio={studio} jenis={tab === "home-service" ? "home" : "studio"} layananCms={layananCms} onKeKasir={(b) => { setDariBooking({ id: b.id, awal: { nama: b.nama, wa: b.wa, staffId: b.staffId, layanan: b.layanan } }); setStudio(b.studio); setTab("kasir"); }} /> : tab === "kasir" ? <KasirGgs key={dariBooking?.id ?? "kasir"} studio={studio} diskon={diskon} layananCms={layananCms} awal={dariBooking?.awal} /> : tab === "bagi" ? <BagiHasilGgs studio={studio} /> : q.isLoading ? <p>Memuat…</p> : q.isError ? <p role="alert">Data belum bisa dimuat. Muat ulang halaman.</p> : tab === "karyawan" ? (<>
+          {q.isError && <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[#d8c9b8] bg-white p-3 text-sm" role="alert"><span className="min-w-0 flex-1">Koneksi data belum tersambung. Data bawaan ditampilkan; coba lagi sebelum mengubah data.</span><Button type="button" size="sm" variant="outline" onClick={() => void q.refetch()}>Coba lagi</Button></div>}
+          {tab === "booking" || tab === "home-service" ? <BookingGgs key={tab + studio} studio={studio} jenis={tab === "home-service" ? "home" : "studio"} layananCms={layananCms} onKeKasir={(b) => { setDariBooking({ id: b.id, awal: { nama: b.nama, wa: b.wa, staffId: b.staffId, layanan: b.layanan } }); setStudio(b.studio); setTab("kasir"); }} /> : tab === "kasir" ? <KasirGgs key={dariBooking?.id ?? "kasir"} studio={studio} diskon={diskon} layananCms={layananCms} awal={dariBooking?.awal} /> : tab === "bagi" ? <BagiHasilGgs studio={studio} /> : q.isLoading ? <p>Memuat…</p> : tab === "karyawan" ? (<>
             {row("jadwal")?.updatedAt && <p className="mb-3 text-xs text-muted-foreground" role="status">Jadwal tersimpan · {new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "medium", timeStyle: "short" }).format(new Date(row("jadwal")?.updatedAt ?? ""))}</p>}
             <div className="mb-4 grid w-full max-w-lg grid-cols-2 overflow-hidden rounded-lg border border-[#d8c9b8] bg-white text-sm font-semibold" role="tablist" aria-label="Bagian karyawan">
               {([["status", "Hari ini · penuh / kosong"], ["jadwal", "Jadwal tetap"]] as const).map(([id, l]) => (
@@ -469,7 +471,7 @@ function EditorLayanan({ awal, studio }: { awal: GgsLayanan; studio: Studio }) {
 
 function StatusPenyimpanan() {
   const cek = useServerFn(cekPenyimpananGgs);
-  const q = useQuery({ queryKey: ["ggs-penyimpanan"], queryFn: () => cek() });
+  const q = useQuery({ queryKey: ["ggs-penyimpanan"], queryFn: () => cek(), ...GGS_ADMIN_QUERY });
   const d = q.data;
   const nama = d?.jenis === "vercel" ? "Vercel Blob" : "Lovable Cloud";
   const ok = d?.ok === true;

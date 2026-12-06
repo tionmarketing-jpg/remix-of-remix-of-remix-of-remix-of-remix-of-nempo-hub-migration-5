@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { batalkanPenjualanGgs, semuaPenjualanGgs, ubahPenjualanGgs } from "@/lib/ggs-admin.functions";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { kembalian, rupiah, stafKasir, totalPenjualan, type GgsSale, type GgsSaleItem, namaStafGgs } from "@/lib/ggs-kasir";
 import { formatWaktuTransaksi, gabungWaktuJakarta, waktuTransaksiJakarta } from "@/lib/ggs-transaksi";
 import { deliverFile } from "@/lib/download";
@@ -53,6 +54,7 @@ export function TransaksiGgs({ diskon }: { diskon: GgsDiscount[] }) {
     queryKey: ["ggs-sales", "semua", from, to],
     queryFn: () => daftar({ data: { ...(from ? { from } : {}), ...(to ? { to } : {}) } }),
     refetchInterval: 30000,
+    ...GGS_ADMIN_QUERY,
   });
   const semua = q.data ?? [];
   const kata = cari.trim().toLowerCase();

@@ -33,7 +33,7 @@ vi.mock('@vercel/blob', () => ({
   },
 }));
 
-import { ggsStore, receiveBlobBooking } from './ggs-store.server';
+import { consumeBlobRecommendationLimit, ggsStore, receiveBlobBooking } from './ggs-store.server';
 const testCredential = 'test-only-storage-credential';
 const booking: GgsBooking = {
   id: '75f8fb0b-578b-4e50-a689-d112b4f803df', studio: 'wanita', jenis: 'studio', sumber: 'web',
@@ -98,6 +98,14 @@ describe('GGS private Vercel persistence', () => {
     for (let index = 0; index < 3; index += 1) expect(await receiveBlobBooking(testCredential, { ...booking, id: crypto.randomUUID() }, 'test-visitor', now)).toBe(true);
     expect(await receiveBlobBooking(testCredential, booking, 'test-visitor', now)).toBe(false);
     expect(await receiveBlobBooking(testCredential, booking, 'test-visitor', now + 15 * 60 * 1000)).toBe(true);
+  });
+
+  it('allows five AI recommendations per visitor without consuming the booking allowance', async () => {
+    const now = Date.parse('2026-12-06T00:00:00Z');
+    for (let index = 0; index < 5; index += 1) expect(await consumeBlobRecommendationLimit(testCredential, 'test-ai-visitor', now)).toBe(true);
+    expect(await consumeBlobRecommendationLimit(testCredential, 'test-ai-visitor', now)).toBe(false);
+    expect(await receiveBlobBooking(testCredential, booking, 'test-ai-visitor', now)).toBe(true);
+    expect(await consumeBlobRecommendationLimit(testCredential, 'test-ai-visitor', now + 15 * 60 * 1000)).toBe(true);
   });
 
   it('keeps Jakarta-day reports correct for restored timestamps with timezone offsets', async () => {

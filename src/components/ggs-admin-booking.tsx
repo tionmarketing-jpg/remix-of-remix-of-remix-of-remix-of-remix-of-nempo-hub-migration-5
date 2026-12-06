@@ -12,6 +12,7 @@ import { KonfirmasiHapus } from "./ggs-konfirmasi-hapus";
 import { muatBookingGgs, simpanBookingGgs, hapusBookingGgs } from "@/lib/ggs-admin.functions";
 import { bookingBentrok, bookingWebBaru, mingguDari, bookingAktif, bookingTerpilih, ggsBookingSchema, LABEL_BOOKING, STATUS_BOOKING, pesanBooking, type GgsBooking } from "@/lib/ggs-booking";
 import { daftarLayanan } from "@/lib/ggs-layanan";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { TEAM_GROUPS } from "../../scripts/ggs-hair-studio/team-data";
 import { jakartaToday } from "../../scripts/ggs-hair-studio/diskon";
 
@@ -22,7 +23,7 @@ function bunyi() {
 export function BookingGgs({ studio, jenis, layananCms, onKeKasir }: { studio: "pria" | "wanita"; jenis: "studio" | "home"; layananCms: unknown; onKeKasir?: (b: GgsBooking) => void }) {
   const muat = useServerFn(muatBookingGgs), simpan = useServerFn(simpanBookingGgs), hapus = useServerFn(hapusBookingGgs);
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["ggs-booking"], queryFn: () => muat(), refetchInterval: 30_000 });
+  const q = useQuery({ queryKey: ["ggs-booking"], queryFn: () => muat(), refetchInterval: 30_000, ...GGS_ADMIN_QUERY });
   const [edit, setEdit] = useState<GgsBooking | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("aktif");

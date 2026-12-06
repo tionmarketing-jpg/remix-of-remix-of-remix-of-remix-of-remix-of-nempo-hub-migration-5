@@ -5,6 +5,7 @@ import { ChevronDown, RefreshCw, Search, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { semuaPenjualanGgs } from "@/lib/ggs-admin.functions";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { formatPoin, peringkatPoin } from "@/lib/ggs-poin";
 import { poinPelanggan, KETERANGAN_POIN } from "@/lib/ggs-struk";
 import { periodeDashboard, rupiah, type PeriodeDashboard } from "@/lib/ggs-kasir";
@@ -17,7 +18,7 @@ export function PoinGgs() {
   const [studio, setStudio] = useState<"semua" | "pria" | "wanita">("semua");
   const [cari, setCari] = useState("");
   const rentang = periode === "semua" ? {} : periodeDashboard(periode, jakartaToday());
-  const q = useQuery({ queryKey: ["ggs-sales", "poin", rentang], queryFn: () => daftar({ data: rentang }), refetchInterval: 30000 });
+  const q = useQuery({ queryKey: ["ggs-sales", "poin", rentang], queryFn: () => daftar({ data: rentang }), refetchInterval: 30000, ...GGS_ADMIN_QUERY });
   const r = peringkatPoin((q.data ?? []).filter((s) => studio === "semua" || s.studio === studio));
   const kata = cari.trim().toLowerCase();
   const tampil = r.daftar.filter((p) => `${p.nama} ${p.id}`.toLowerCase().includes(kata));

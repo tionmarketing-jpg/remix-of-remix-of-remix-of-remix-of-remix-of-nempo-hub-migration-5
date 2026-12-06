@@ -1144,7 +1144,7 @@ CREATE INDEX IF NOT EXISTS team_payroll_person_id_idx ON public.team_payroll USI
 CREATE INDEX IF NOT EXISTS team_tasks_person_id_idx ON public.team_tasks USING btree (person_id);
 CREATE INDEX IF NOT EXISTS team_worksheet_backups_created_idx ON public.team_worksheet_backups USING btree (created_at);
 
--- 6. Functions (13)
+-- 6. Functions (14)
 CREATE OR REPLACE FUNCTION public.cek_donasi_bibit(_kode text)
  RETURNS SETOF donasi_bibit
  LANGUAGE sql
@@ -1171,6 +1171,36 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public."create_team_worksheet_backup"() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public."create_team_worksheet_backup"() TO anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.ggs_consume_recommendation_limit(ip_hash text)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  who text;
+  hits integer;
+BEGIN
+  who := 'ai:' || coalesce(nullif(ip_hash, ''), 'unknown');
+  IF length(ip_hash) > 64 THEN
+    RAISE EXCEPTION 'Tanda pengunjung tidak valid';
+  END IF;
+  PERFORM pg_advisory_xact_lock(hashtext(who));
+  SELECT count(*) INTO hits
+  FROM public.ggs_booking_hits
+  WHERE ggs_booking_hits.ip_hash = who
+    AND ggs_booking_hits.created_at > now() - interval '15 minutes';
+  IF hits >= 5 THEN
+    RETURN false;
+  END IF;
+  INSERT INTO public.ggs_booking_hits (ip_hash, created_at)
+  VALUES (who, now());
+  RETURN true;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public."ggs_consume_recommendation_limit"(ip_hash text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public."ggs_consume_recommendation_limit"(ip_hash text) TO service_role;
 
 CREATE OR REPLACE FUNCTION public.ggs_receive_booking(payload jsonb, ip_hash text)
  RETURNS text

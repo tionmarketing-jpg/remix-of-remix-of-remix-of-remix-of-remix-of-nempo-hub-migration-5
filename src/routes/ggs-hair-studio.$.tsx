@@ -4,9 +4,11 @@ import { ggsHairStudioPage } from "@/lib/ggs-hair-studio-page";
 // Deep links like /ggs-hair-studio/book load the same page so a refresh never 404s.
 export const Route = createFileRoute("/ggs-hair-studio/$")({
   head: ({ params }) => {
-    const page = params._splat === "home-service" ? "Home Service Massage & Nail Art" : params._splat === "pricelist-wanita" ? "Pricelist GGS Beauty" : params._splat === "pricelist-pria" ? "Pricelist GGS Barber" : `Layanan ${params._splat ?? "GGS"}`;
+    const page = params._splat === "rekomendasi" ? "Rekomendasi Perawatan" : params._splat === "home-service" ? "Home Service Massage & Nail Art" : params._splat === "pricelist-wanita" ? "Pricelist GGS Beauty" : params._splat === "pricelist-pria" ? "Pricelist GGS Barber" : `Layanan ${params._splat ?? "GGS"}`;
     const title = `${page} — GGS Hair Studio`;
-    const description = "Lihat layanan dan harga GGS, pilih staf serta jadwal, lalu konfirmasi pesanan dengan admin. Ongkos Home Service ditanggung pelanggan.";
+    const description = params._splat === "rekomendasi"
+      ? "Ceritakan kebutuhan perawatanmu dan dapatkan rekomendasi layanan, karyawan GGS, serta jam yang tersedia untuk dibooking."
+      : "Lihat layanan dan harga GGS, pilih staf serta jadwal, lalu konfirmasi pesanan dengan admin. Ongkos Home Service ditanggung pelanggan.";
     return { meta: [
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },

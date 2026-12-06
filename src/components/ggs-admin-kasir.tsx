@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { daftarLayanan } from "@/lib/ggs-layanan";
+import { GGS_ADMIN_QUERY } from "@/lib/ggs-admin-query";
 import { batalkanPenjualanGgs, catatPenjualanGgs, daftarPenjualanGgs } from "@/lib/ggs-admin.functions";
 import { bagiHasil, idStafLain, kembalian, stafKasir, ringkasanPenjualan, rupiah, totalPenjualan, type GgsSale, type GgsShare, namaStafGgs } from "@/lib/ggs-kasir";
 import { activeDiscounts, discountDateAllowed, discountOfferPrice, discountPrice, jakartaToday, type GgsDiscount } from "../../scripts/ggs-hair-studio/diskon";
@@ -86,7 +87,7 @@ export function KasirGgs({ studio, diskon, layananCms, awal }: { studio: Studio;
     setPesan(`Diskon ${d.title} dipakai di pesanan.`);
   };
 
-  const q = useQuery({ queryKey: ["ggs-sales", tanggal], queryFn: () => daftar({ data: { date: tanggal } }), refetchInterval: 30000 });
+  const q = useQuery({ queryKey: ["ggs-sales", tanggal], queryFn: () => daftar({ data: { date: tanggal } }), refetchInterval: 30000, ...GGS_ADMIN_QUERY });
   const penjualan = (q.data ?? []).filter((s) => s.studio === studio);
   const ringkas = ringkasanPenjualan(penjualan);
 
