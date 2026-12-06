@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "5b58dbab-b0bf-48ce-9d48-eccc0eda22ee",
-  "project_id": "40211a4e-4464-4b41-8c24-97885fec443e",
-  "url": "/__l5e/assets-v1/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
-  "r2_key": "a/v1/40211a4e-4464-4b41-8c24-97885fec443e/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
-  "original_filename": "15-tahun-baru-busana-pendet.webp",
-  "size": 158638,
   "content_type": "image/webp",
-  "created_at": "2026-12-06T05:29:33Z"
+  "created_at": "2026-12-06T05:29:33Z",
+  "original_filename": "15-tahun-baru-busana-pendet.webp",
+  "project_id": "9b9a20ef-3d3b-4986-af7d-0f797cf2d805",
+  "r2_key": "a/v1/9b9a20ef-3d3b-4986-af7d-0f797cf2d805/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
+  "size": 158638,
+  "url": "/__l5e/assets-v1/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
+  "version": 1
 }
