@@ -1,6 +1,7 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Current requests
+- [ ] Perbaiki penyimpanan admin GGS di Vercel: situs live terbukti masih memilih Lovable Cloud dan `/api/ggs/cms` menjawab 503, sehingga perubahan tidak dapat disimpan. Deteksi koneksi Vercel Blob Production, dukung nama variabel khusus GGS, tampilkan diagnosis yang tepat, lalu uji simpan-baca ulang tanpa menghapus data.
 - [x] Pindahkan Crew dari beranda ke Kalamuda Community; ponsel/laptop menampilkan semua foto tanpa error.
 - [x] Samakan ikon menu Rekomendasi: ganti gambar rambut bawaan dengan ikon khusus yang serasi dengan ikon menu GGS lain dan verifikasi di ponsel/laptop.
 - [x] Pastikan admin GGS cepat dan tidak berputar lama: semua menu preview diuji; 5 karyawan Barber dan 8 Beauty beserta foto/jadwal tampil, poin benar, dan status penyimpanan menunjukkan 3 pengaturan tanpa booking/transaksi. Pembacaan admin memakai cache singkat dan satu percobaan ulang, status hanya menghitung metadata, serta CMS bawaan tampil dalam 2,7 detik saat koneksi sengaja digagalkan. Pemilik memilih Vercel Blob terpisah; pembuatan Blob Production dan pemulihan backup tetap pada tugas deploy di bawah.

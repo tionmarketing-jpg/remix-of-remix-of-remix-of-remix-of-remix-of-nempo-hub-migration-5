@@ -21,7 +21,8 @@ export const Route = createFileRoute("/api/public/ggs-booking")({
       return Response.json({ error: "Karyawan tidak sesuai studio." }, { status: 400 });
     try {
       const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-      const token = process.env['BLOB_READ_WRITE_TOKEN'];
+      const { ggsBlobToken } = await import("@/lib/ggs-store.server");
+      const token = ggsBlobToken();
       const secret = (await import("@/lib/runtime-secret.server")).kunciRuntime() || token;
       if (!secret) throw new Error("Missing runtime key");
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ggs-booking:${secret}:${ip}`));

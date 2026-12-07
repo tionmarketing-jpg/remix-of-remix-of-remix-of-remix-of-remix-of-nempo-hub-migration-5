@@ -368,12 +368,15 @@ export const pulihkanBackupGgs = createServerFn({ method: "POST" })
 // Admin-only storage health check: which store answers after deploy and how many records it reads.
 export const cekPenyimpananGgs = createServerFn({ method: "GET" }).handler(async () => {
   await wajibAdmin();
-  const jenis = process.env["BLOB_READ_WRITE_TOKEN"] ? "vercel" as const : "cloud" as const;
+  const { ggsBlobToken, ggsStorageCounts } = await import("./ggs-store.server");
+  const token = ggsBlobToken();
+  const jenis = token || process.env["VERCEL"] ? "vercel" as const : "cloud" as const;
+  if (jenis === "vercel" && !token)
+    return { jenis, ok: false, alasan: "token-missing" as const, pengaturan: 0, booking: 0, penjualan: 0 };
   try {
-    const { ggsStorageCounts } = await import("./ggs-store.server");
-    const counts = await ggsStorageCounts(process.env["BLOB_READ_WRITE_TOKEN"]);
-    return { jenis, ok: true, ...counts };
+    const counts = await ggsStorageCounts(token);
+    return { jenis, ok: true, alasan: null, ...counts };
   } catch {
-    return { jenis, ok: false, pengaturan: 0, booking: 0, penjualan: 0 };
+    return { jenis, ok: false, alasan: "unreadable" as const, pengaturan: 0, booking: 0, penjualan: 0 };
   }
 });

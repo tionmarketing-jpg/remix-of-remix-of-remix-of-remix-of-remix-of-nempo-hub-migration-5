@@ -9,8 +9,10 @@ Data tersimpan bersama untuk semua perangkat admin, bukan hanya di browser.
 1. Buka proyek web Anda di Vercel, lalu **Storage**.
 2. Buat **Blob store** dan pilih akses **Private**, bukan Public.
 3. Hubungkan penyimpanan tersebut ke proyek web, termasuk lingkungan Production.
-   Vercel menyediakan `BLOB_READ_WRITE_TOKEN` untuk proyek yang terhubung.
-4. Setelah perubahan GitHub masuk, jalankan **Redeploy**.
+   Vercel menyediakan `BLOB_READ_WRITE_TOKEN` untuk proyek yang terhubung. Jika Blob GGS dipasang
+   dengan nama khusus, aplikasi juga menerima `GGS_BLOB_READ_WRITE_TOKEN`. Variabel harus tersedia
+   untuk **Production**, bukan hanya Preview atau Development; jangan salin token ke GitHub.
+4. Setelah perubahan GitHub masuk, jalankan **Redeploy** (environment baru tidak masuk ke deployment lama).
 5. Buka `/ggs-hair-studio/admin`, masuk dengan password GGS yang biasa dipakai,
    simpan satu perubahan, lalu muat ulang untuk memastikan perubahan tetap tersimpan.
 

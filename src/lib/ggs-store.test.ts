@@ -33,7 +33,7 @@ vi.mock('@vercel/blob', () => ({
   },
 }));
 
-import { consumeBlobRecommendationLimit, ggsStore, receiveBlobBooking } from './ggs-store.server';
+import { consumeBlobRecommendationLimit, getGgsStore, GGS_BLOB_MISSING_MESSAGE, ggsBlobToken, ggsStore, receiveBlobBooking } from './ggs-store.server';
 const testCredential = 'test-only-storage-credential';
 const booking: GgsBooking = {
   id: '75f8fb0b-578b-4e50-a689-d112b4f803df', studio: 'wanita', jenis: 'studio', sumber: 'web',
@@ -44,6 +44,33 @@ const booking: GgsBooking = {
 beforeEach(() => { state.files.clear(); state.writes.length = 0; state.revision = 0; state.conflictOnce = false; });
 
 describe('GGS private Vercel persistence', () => {
+  it('uses the standard Vercel Blob Production connection', () => {
+    expect(ggsBlobToken({ BLOB_READ_WRITE_TOKEN: 'standard-token' })).toBe('standard-token');
+  });
+
+  it('uses the separate GGS Blob connection and ignores surrounding whitespace', () => {
+    expect(ggsBlobToken({ GGS_BLOB_READ_WRITE_TOKEN: '  ggs-token  ' })).toBe('ggs-token');
+  });
+
+  it('reports an unconfigured store instead of selecting an empty credential', () => {
+    expect(ggsBlobToken({ BLOB_READ_WRITE_TOKEN: ' ', GGS_BLOB_READ_WRITE_TOKEN: '' })).toBeUndefined();
+  });
+
+  it('does not silently move Vercel admin writes to another database when Blob is missing', async () => {
+    const names = ['VERCEL', 'BLOB_READ_WRITE_TOKEN', 'GGS_BLOB_READ_WRITE_TOKEN'] as const;
+    const previous = Object.fromEntries(names.map(name => [name, process.env[name]]));
+    try {
+      for (const name of names) delete process.env[name];
+      process.env['VERCEL'] = '1';
+      expect(() => getGgsStore()).toThrow(GGS_BLOB_MISSING_MESSAGE);
+    } finally {
+      for (const name of names) {
+        const value = previous[name];
+        if (value === undefined) delete process.env[name]; else process.env[name] = value;
+      }
+    }
+  });
+
   it('reads saved settings through a fresh store, not browser or process memory', async () => {
     const first = await ggsStore(testCredential);
     expect((await first.from('ggs_cms').upsert({ key: 'diskon', data: [], updated_at: '2026-12-06T00:00:00Z' })).error).toBeNull();

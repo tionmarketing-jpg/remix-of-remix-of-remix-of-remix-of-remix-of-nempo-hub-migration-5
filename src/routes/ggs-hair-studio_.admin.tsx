@@ -480,10 +480,11 @@ function StatusPenyimpanan() {
       <div className="flex items-center gap-2">
         <span className={`size-2 shrink-0 rounded-full ${q.isPending ? "bg-[#b5a48e]" : ok ? "bg-[#8cc6a2]" : "bg-[#e08a7a]"}`} />
         <p className="min-w-0 flex-1 truncate font-semibold text-white">
-          {q.isPending ? "Memeriksa penyimpanan…" : ok ? `Penyimpanan: ${nama} tersambung` : `Penyimpanan ${nama} belum terbaca`}
+          {q.isPending ? "Memeriksa penyimpanan…" : ok ? `Penyimpanan: ${nama} tersambung` : d?.alasan === "token-missing" ? "Vercel Blob belum aktif di Production" : `Penyimpanan ${nama} belum terbaca`}
         </p>
         <button type="button" onClick={() => q.refetch()} className="shrink-0 rounded px-1.5 py-0.5 text-[10px] hover:bg-white/10">Cek</button>
       </div>
+      {d?.alasan === "token-missing" && <p className="mt-1 text-[10px] leading-relaxed text-[#f0c2b5]">Hubungkan BLOB_READ_WRITE_TOKEN atau GGS_BLOB_READ_WRITE_TOKEN untuk Production, lalu deploy ulang.</p>}
       {ok && d && <p className="mt-1 text-[10px] text-[#b5a48e]">{d.pengaturan} pengaturan · {d.booking} booking · {d.penjualan} transaksi</p>}
     </div>
   );

@@ -18,6 +18,12 @@ type Driver = {
 const primary = (table: Table) => table === 'ggs_cms' ? 'key' : 'id';
 const pathFor = (table: string, id: string) => `ggs/v1/${table}/${encodeURIComponent(id)}.json`;
 const errorMessage = 'Data belum bisa disimpan. Coba lagi sebentar.';
+export const GGS_BLOB_MISSING_MESSAGE = 'Vercel Blob belum terhubung ke Production. Hubungkan koneksi Blob, lalu deploy ulang.';
+
+/** The standard Vercel connection name plus the separate GGS store's custom name. */
+export function ggsBlobToken(env: Record<string, string | undefined> = process.env): string | undefined {
+  return env['BLOB_READ_WRITE_TOKEN']?.trim() || env['GGS_BLOB_READ_WRITE_TOKEN']?.trim() || undefined;
+}
 
 /** Private, one-record-per-file persistence. No customer data or store URLs reach the browser. */
 export async function blobDriver(token: string): Promise<Driver> {
@@ -228,7 +234,12 @@ export async function ggsStore(token: string | undefined) {
   return createGgsStore(driver);
 }
 
-export const getGgsStore = createServerOnlyFn(() => ggsStore(process.env['BLOB_READ_WRITE_TOKEN']));
+export const getGgsStore = createServerOnlyFn(() => {
+  const token = ggsBlobToken();
+  // Never split one shop's records between Blob and another database on a Vercel deployment.
+  if (!token && process.env['VERCEL']) throw new Error(GGS_BLOB_MISSING_MESSAGE);
+  return ggsStore(token);
+});
 
 /** Shared, version-checked limit: a new server instance cannot reset a visitor's booking allowance. */
 export async function receiveBlobBooking(token: string, booking: GgsBooking, ipHash: string, now = Date.now()) {
