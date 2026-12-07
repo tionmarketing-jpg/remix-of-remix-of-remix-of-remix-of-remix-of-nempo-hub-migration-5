@@ -20,7 +20,6 @@ import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
-import { NempoCreatorTeamCard } from "@/components/nempo-creator-team-card";
 import kalaMudaHeroImage from "@/assets/94d218d05080a6554bc7214283cb8a88_1789408730013.jpg";
 import digitalGrowthBannerImage from "@/assets/nempo-team-banner.jpg";
 import posterCarouselLomba from "@/assets/lomba/poster-carousel-lomba.webp";
@@ -1492,11 +1491,6 @@ export default function Home() {
           ))}
         </div>
         </div>
-
-        {/* ── Creator Team ── */}
-        <section className="home-section-creator-team">
-          <NempoCreatorTeamCard />
-        </section>
 
         {/* ── Kuliner Paling Populer — dihapus ── */}
 

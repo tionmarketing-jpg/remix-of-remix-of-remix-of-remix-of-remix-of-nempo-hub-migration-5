@@ -1,6 +1,7 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Current requests
+- [x] Pindahkan Crew dari beranda ke Kalamuda Community; ponsel/laptop menampilkan semua foto tanpa error.
 - [x] Samakan ikon menu Rekomendasi: ganti gambar rambut bawaan dengan ikon khusus yang serasi dengan ikon menu GGS lain dan verifikasi di ponsel/laptop.
 - [x] Pastikan admin GGS cepat dan tidak berputar lama: semua menu preview diuji; 5 karyawan Barber dan 8 Beauty beserta foto/jadwal tampil, poin benar, dan status penyimpanan menunjukkan 3 pengaturan tanpa booking/transaksi. Pembacaan admin memakai cache singkat dan satu percobaan ulang, status hanya menghitung metadata, serta CMS bawaan tampil dalam 2,7 detik saat koneksi sengaja digagalkan. Pemilik memilih Vercel Blob terpisah; pembuatan Blob Production dan pemulihan backup tetap pada tugas deploy di bawah.
 - [x] Tambahkan konsultasi AI GGS: pelanggan menjelaskan kebutuhan, memilih studio/tanggal, lalu menerima rekomendasi layanan serta karyawan yang benar-benar tersedia; pilihan dapat diteruskan ke formulir booking dan WhatsApp. Gunakan AI Gateway, data layanan/jadwal CMS terbaru, validasi hasil di server, dan pembatasan permintaan publik.

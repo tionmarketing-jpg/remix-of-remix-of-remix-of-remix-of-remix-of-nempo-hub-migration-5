@@ -4,6 +4,7 @@ import { SEO } from "@/components/seo";
 import { Link } from "@/lib/wouter";
 import { CommunityApplicationForm } from "@/components/community-application-form";
 import { KegiatanSlider } from "@/components/kegiatan-slider";
+import { NempoCreatorTeamCard } from "@/components/nempo-creator-team-card";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -500,6 +501,12 @@ export default function KomunitasPage() {
             <KegiatanSlider photos={kegiatanPhotos} />
           </div>
         </section>
+
+        <div className="bg-background px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <NempoCreatorTeamCard />
+          </div>
+        </div>
 
         {/* ===== WAYS TO JOIN ===== */}
         <section className="bg-white">

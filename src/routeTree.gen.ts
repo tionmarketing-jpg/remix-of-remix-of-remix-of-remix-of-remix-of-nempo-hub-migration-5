@@ -21,6 +21,7 @@ import { Route as EventOrganizerRouteImport } from './routes/event-organizer'
 import { Route as GarutBeansRouteImport } from './routes/garut-beans'
 import { Route as GgsHairStudioRouteImport } from './routes/ggs-hair-studio'
 import { Route as KolaborasiAcaraRouteImport } from './routes/kolaborasi-acara'
+import { Route as KomunitasRouteImport } from './routes/komunitas'
 import { Route as LombaRouteImport } from './routes/lomba'
 import { Route as MerchandiseRouteImport } from './routes/merchandise'
 import { Route as PasarSeniGarut2026RouteImport } from './routes/pasar-seni-garut-2026'
@@ -144,6 +145,11 @@ const GgsHairStudioRoute = GgsHairStudioRouteImport.update({
 const KolaborasiAcaraRoute = KolaborasiAcaraRouteImport.update({
   id: '/kolaborasi-acara',
   path: '/kolaborasi-acara',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KomunitasRoute = KomunitasRouteImport.update({
+  id: '/komunitas',
+  path: '/komunitas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LombaRoute = LombaRouteImport.update({
@@ -497,6 +503,7 @@ export interface FileRoutesByFullPath {
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
+  '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
@@ -575,6 +582,7 @@ export interface FileRoutesByTo {
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
+  '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
@@ -654,6 +662,7 @@ export interface FileRoutesById {
   '/garut-beans': typeof GarutBeansRouteWithChildren
   '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
+  '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
   '/merchandise': typeof MerchandiseRoute
   '/pasar-seni-garut-2026': typeof PasarSeniGarut2026Route
@@ -734,6 +743,7 @@ export interface FileRouteTypes {
     | '/garut-beans'
     | '/ggs-hair-studio'
     | '/kolaborasi-acara'
+    | '/komunitas'
     | '/lomba'
     | '/merchandise'
     | '/pasar-seni-garut-2026'
@@ -812,6 +822,7 @@ export interface FileRouteTypes {
     | '/garut-beans'
     | '/ggs-hair-studio'
     | '/kolaborasi-acara'
+    | '/komunitas'
     | '/lomba'
     | '/merchandise'
     | '/pasar-seni-garut-2026'
@@ -890,6 +901,7 @@ export interface FileRouteTypes {
     | '/garut-beans'
     | '/ggs-hair-studio'
     | '/kolaborasi-acara'
+    | '/komunitas'
     | '/lomba'
     | '/merchandise'
     | '/pasar-seni-garut-2026'
@@ -969,6 +981,7 @@ export interface RootRouteChildren {
   GarutBeansRoute: typeof GarutBeansRouteWithChildren
   GgsHairStudioRoute: typeof GgsHairStudioRouteWithChildren
   KolaborasiAcaraRoute: typeof KolaborasiAcaraRoute
+  KomunitasRoute: typeof KomunitasRoute
   LombaRoute: typeof LombaRoute
   MerchandiseRoute: typeof MerchandiseRoute
   PasarSeniGarut2026Route: typeof PasarSeniGarut2026Route
@@ -1103,6 +1116,13 @@ declare module '@tanstack/react-router' {
       path: '/kolaborasi-acara'
       fullPath: '/kolaborasi-acara'
       preLoaderRoute: typeof KolaborasiAcaraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/komunitas': {
+      id: '/komunitas'
+      path: '/komunitas'
+      fullPath: '/komunitas'
+      preLoaderRoute: typeof KomunitasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lomba': {
@@ -1647,6 +1667,7 @@ const rootRouteChildren: RootRouteChildren = {
   GarutBeansRoute: GarutBeansRouteWithChildren,
   GgsHairStudioRoute: GgsHairStudioRouteWithChildren,
   KolaborasiAcaraRoute: KolaborasiAcaraRoute,
+  KomunitasRoute: KomunitasRoute,
   LombaRoute: LombaRoute,
   MerchandiseRoute: MerchandiseRoute,
   PasarSeniGarut2026Route: PasarSeniGarut2026Route,
