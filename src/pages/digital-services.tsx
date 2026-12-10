@@ -448,7 +448,7 @@ function getSuperAppDemoHref(serviceId: PlatformId) {
   if (moduleId === "hpp") return "/digital-services/hpp";
   if (moduleId === "resep") return "/digital-services/resep";
   if (moduleId === "human-resource") return "/digital-services/human-resource";
-  if (moduleId === "link-bio") return "/digital-services/link-bio";
+  if (moduleId === "link-bio") return "/preview/link-bio";
   if (moduleId === "antrian") return "/digital-services/antrian";
   if (moduleId === "booking") return "/digital-services/booking";
   if (moduleId === "purchasing") return "/digital-services/purchasing";

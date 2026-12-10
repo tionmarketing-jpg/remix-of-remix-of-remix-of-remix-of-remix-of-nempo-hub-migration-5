@@ -1,6 +1,8 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Current requests
+- [x] Aktifkan tautan preview Link Bio dari GitHub di kartu dan layanan digital.
+- [x] Hapus ikon di atas kartu paket digital.
 - [x] Hilangkan kotak bersarang di kartu harga; cuplikan preview menyatu dengan kartu paket.
 - [x] Menu Digital adalah situs menu tanpa barcode/QR; sesuaikan ikon dan penawaran.
 - [x] Sesuaikan cuplikan depan Menu PDF dengan frame dan identitas usaha seperti Kopi Karsa.

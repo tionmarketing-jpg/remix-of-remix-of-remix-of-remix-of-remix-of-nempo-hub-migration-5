@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Eye, FileText, Globe, Link2, MessageCircle, Rocket } from "lucide-react";
+import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
@@ -8,8 +8,6 @@ import bioLogo from "@/assets/digital-preview/linkbio-logo-kopi-karsa.webp.asset
 import menuFood from "@/assets/digital-preview/bukumenu-float-promo-salmon.webp.asset.json";
 import menuLogo from "@/assets/digital-preview/bukumenu-logo.webp.asset.json";
 import pdfCover from "@/assets/digital-preview/menu-pdf-cover.webp.asset.json";
-
-const icons = { "link-bio": Link2, "menu-digital": Globe, "menu-pdf": FileText };
 
 export function NempoServicesSection() {
   return (
@@ -24,14 +22,9 @@ export function NempoServicesSection() {
 
       <div className="grid gap-4 md:grid-cols-3">
         {HOME_DIGITAL_OFFERS.map((offer, index) => {
-          const Icon = icons[offer.id];
           return (
             <article key={offer.id} data-offer={offer.id} className={`nempo-offer-frame flex min-w-0 flex-col rounded-lg bg-card p-5 text-card-foreground sm:p-6 ${index === 1 ? "nempo-offer-featured" : ""}`}>
               <span aria-hidden="true" className="nempo-offer-ring" />
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <span className={`grid h-12 w-12 place-items-center rounded-lg ${index === 0 ? "bg-primary/10 text-primary" : index === 1 ? "bg-secondary text-secondary-foreground" : "bg-accent text-accent-foreground"}`}><Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} /></span>
-                <span className="text-xs font-semibold tabular-nums text-muted-foreground">0{index + 1}</span>
-              </div>
               <p className="text-xs font-semibold text-primary">{offer.label}</p>
               <h3 className="mt-1 text-xl font-extrabold leading-tight"><Link to={offer.preview} className="transition-colors hover:text-primary">{offer.title}</Link></h3>
               <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className={`nempo-offer-preview -mx-5 mt-4 block overflow-hidden sm:-mx-6 ${offer.id === "link-bio" ? "nempo-offer-preview-bio" : offer.id === "menu-digital" ? "nempo-offer-preview-menu" : "nempo-offer-preview-pdf"}`}>
@@ -55,7 +48,7 @@ export function NempoServicesSection() {
                 {offer.items.map((item) => <li key={item} className="flex items-start gap-2 text-sm"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{item}</span></li>)}
               </ul>
               <Button asChild className="w-full"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, offer.id)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />{offer.price === null ? "Tanya Menu PDF" : `Pesan ${offer.title}`}<ArrowUpRight aria-hidden="true" /></a></Button>
-              <Button asChild variant="ghost" className="mt-2 w-full text-primary"><Link to={offer.preview}><Eye aria-hidden="true" />Lihat Preview</Link></Button>
+              <Button asChild variant="ghost" className="mt-2 w-full text-primary"><Link to={offer.preview} aria-label={`Buka preview ${offer.title}`}><Eye aria-hidden="true" />Lihat Preview</Link></Button>
             </article>
           );
         })}
