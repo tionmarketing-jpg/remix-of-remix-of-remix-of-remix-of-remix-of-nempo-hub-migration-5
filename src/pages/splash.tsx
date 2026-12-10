@@ -178,10 +178,12 @@ export default function SplashScreen({ onDone }: Props) {
           textAlign: "center", paddingInline: 32,
           willChange: "transform, opacity",
         }}>
-          <p style={{ color: "rgba(255,255,255,0.82)", fontWeight: 600, fontSize: 14, lineHeight: 1.5 }}>
-            {BRAND_COPY.positioning}
+          <p aria-label={BRAND_COPY.positioning} style={{ margin: 0, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 8px", color: "#fff", fontFamily: "'Plus Jakarta Sans','Inter',sans-serif", fontWeight: 800, fontSize: 13, letterSpacing: "0.18em", whiteSpace: "nowrap", textTransform: "uppercase", lineHeight: 1.8, textShadow: "0 0 18px rgba(1,148,243,0.7)" }}>
+            {BRAND_COPY.positioning.split(" ").map((kata, i) => (
+              <span key={kata} aria-hidden="true" style={{ display: "inline-block", animation: `splUp 0.6s cubic-bezier(0.34,1.3,0.64,1) ${0.45 + i * 0.25}s both` }}>{kata}</span>
+            ))}
           </p>
-          <p style={{ color: "rgba(255,255,255,0.5)", fontWeight: 400, fontSize: 12, marginTop: 2 }}>
+          <p style={{ color: "rgba(255,255,255,0.6)", fontWeight: 400, fontSize: 12, marginTop: 6, animation: "splUp 0.7s ease 1.2s both" }}>
             {BRAND_COPY.tagline}
           </p>
         </div>
