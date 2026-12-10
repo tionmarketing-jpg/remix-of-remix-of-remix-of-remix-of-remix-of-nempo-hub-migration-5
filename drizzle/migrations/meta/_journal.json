@@ -1,34 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1796536549027,
-      "tag": "0000_prepare_complete_content_restore",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796536645832,
-      "tag": "0001_finish_complete_content_restore",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1796537087288,
-      "tag": "0002_ggs_recommendation_rate_limit",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1796921114573,
-      "tag": "0003_clear_ggs_data",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
