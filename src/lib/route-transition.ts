@@ -9,7 +9,7 @@ export const RAKSA_TRANSITION_FADE_MS = 240;
 export type JenisTransisi = "none" | "nempo" | "raksa";
 
 /** Halaman yang bukan bagian situs utama (CMS, Garut Beans, cadangan, API) tidak ikut. */
-const DI_LUAR_SITUS = /^\/(admin|cms|garut-beans|backup|api)(\/|$)/;
+const DI_LUAR_SITUS = /^\/(admin|cms|garut-beans|backup|api|preview)(\/|$)/;
 
 function normalisasi(path: string): string {
   return (path.split(/[?#]/)[0] ?? "/").replace(/\/+$/, "") || "/";

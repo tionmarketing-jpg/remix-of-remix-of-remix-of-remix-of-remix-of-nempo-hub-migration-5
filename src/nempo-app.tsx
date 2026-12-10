@@ -20,6 +20,9 @@ import { ScrollDeer } from "@/components/scroll-deer";
 import { tampilkanRusa } from "@/lib/deer-visibility";
 
 const Splash = lazyWithRetry(() => import("@/pages/splash"));
+const LinkBioSamplePage = lazyWithRetry(() => import("@/components/preview-link-bio-page"));
+const MenuBookPage = lazyWithRetry(() => import("@/components/preview-menu-digital-page"));
+const MenuPdfPreview = lazyWithRetry(() => import("@/components/preview-menu-pdf-page"));
 const Home = lazyWithRetry(() => import("@/pages/home"));
 const EventPage = lazyWithRetry(() => import("@/pages/event"));
 const EventDetail = lazyWithRetry(() => import("@/pages/event-detail"));
@@ -142,6 +145,10 @@ function Router() {
       <ScrollToTop />
       <Switch>
       <Route path="/" component={Home} />
+      <Route path="/preview/link-bio" component={LinkBioSamplePage} />
+      <Route path="/preview/menu-digital" component={MenuBookPage} />
+      <Route path="/preview/menu-pdf" component={MenuPdfPreview} />
+
       
       <Route path="/event" component={EventPage} />
       <Route path="/event/:slug/checkout" component={EventCheckout} />

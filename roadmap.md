@@ -1,6 +1,13 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Current requests
+- [ ] Sesuaikan harga Link Bio dengan acuan Linktree, tambah tahunan lebih hemat, dan Menu Digital sedikit lebih mahal. Menunggu pilihan harga pengguna; harga lama belum diubah.
+- [x] Bedakan aksen warna setiap kartu paket.
+- [x] Pasang rusa pada shape ikon judul Paket Digital Usahamu, tanpa rusa di preview.
+- [x] Masukkan preview Menu Digital dan Menu PDF bersama Link Bio.
+- [x] Percantik judul kartu dan samakan kartu Menu Digital dengan dua paket lainnya.
+- [x] Cocokkan isi paket dengan fitur yang terlihat di preview, tanpa klaim tambahan.
+- [x] Perbaiki 404 ketiga preview pada tampilan Nempo yang terlihat di tangkapan layar.
 - [x] Aktifkan tautan preview Link Bio dari GitHub di kartu dan layanan digital.
 - [x] Hapus ikon di atas kartu paket digital.
 - [x] Hilangkan kotak bersarang di kartu harga; cuplikan preview menyatu dengan kartu paket.

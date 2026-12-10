@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { tampilkanRusa } from "./deer-visibility";
 import { mainNavItems } from "@/data/main-nav-items";
 describe("Nempo deer boundaries", () => {
+  it.each(["/preview/link-bio", "/preview/menu-digital", "/preview/menu-pdf"])("hides deer in %s", (path) => {
+    expect(tampilkanRusa(path)).toBe(false);
+  });
   it("keeps deer in the main Nempo website", () => {
     expect(tampilkanRusa("/")).toBe(true);
     expect(tampilkanRusa("/portofolio")).toBe(true);

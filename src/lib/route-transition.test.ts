@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { jenisTransisiRute, shouldShowTransition } from "./route-transition";
 
 describe("shouldShowTransition", () => {
+  it.each(["/preview/link-bio", "/preview/menu-digital", "/preview/menu-pdf"])("does not show the deer loader when opening %s", (path) => {
+    expect(jenisTransisiRute("/", path)).toBe("none");
+  });
   it("shows when moving to another menu", () => {
     expect(shouldShowTransition("/", "/portofolio")).toBe(true);
     expect(shouldShowTransition("/portofolio", "/event")).toBe(true);

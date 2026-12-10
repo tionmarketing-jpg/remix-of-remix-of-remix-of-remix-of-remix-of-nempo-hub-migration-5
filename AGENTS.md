@@ -36,3 +36,5 @@ use the editor.
 - Keep the three homepage digital offers and order-message pricing in browser-safe data, rendered directly after the company introduction; why: the homepage promotes priced products without duplicating the navigation grid.
 
 - Product examples use dedicated leaf routes outside the shared site shell and immutable media pointers; why: each preview opens as a focused example without downloading its full media on the homepage.
+
+- Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.
