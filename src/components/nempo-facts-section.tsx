@@ -13,8 +13,8 @@ const facts: {
 }[] = [
   {
     Icon: CalendarDays,
-    title: "Event & Wedding Organizer",
-    desc: "Bantu rencanakan acara dari konsep sampai pelaksanaan dengan lebih rapi.",
+    title: "Pengalaman yang berkesan",
+    desc: "Merancang dan menjalankan acara, pernikahan, serta aktivasi brand dari ide hingga pelaksanaan.",
     accent: "#0789ce",
     tint: "#e8f6ff",
     gradient: "linear-gradient(135deg, #ebf3ff, #cce0ff)",
@@ -22,8 +22,8 @@ const facts: {
   },
   {
     Icon: Instagram,
-    title: "Kreatif untuk brand",
-    desc: "Sosmed Management dan Design Creative untuk kebutuhan konten dan promosi.",
+    title: "Brand yang punya cerita",
+    desc: "Menghidupkan identitas brand lewat desain, konten, dan media sosial yang relevan dengan audiens.",
     accent: "#e27642",
     tint: "#fff1e8",
     gradient: "linear-gradient(135deg, #fff0ec, #fed7aa)",
@@ -31,8 +31,8 @@ const facts: {
   },
   {
     Icon: BookOpen,
-    title: "Undangan & website digital",
-    desc: "Wedding Invitation dan Web Development untuk kebutuhan digitalmu.",
+    title: "Solusi digital yang terarah",
+    desc: "Membangun website, undangan digital, dan sistem bisnis sesuai kebutuhanmu.",
     accent: "#7660d8",
     tint: "#f0edff",
     gradient: "linear-gradient(135deg, #f0edff, #ddd6fe)",
@@ -40,8 +40,8 @@ const facts: {
   },
   {
     Icon: Building2,
-    title: "Talent & sistem bisnis",
-    desc: "Talent Management dan Business System untuk kebutuhan talent dan operasional.",
+    title: "Kolaborasi yang menggerakkan",
+    desc: "Menghubungkan talent, bisnis, dan komunitas untuk menghadirkan karya serta peluang baru.",
     accent: "#138b70",
     tint: "#e7f8f1",
     gradient: "linear-gradient(135deg, #ecfdf5, #a7f3d0)",
@@ -69,15 +69,15 @@ export function NempoFactsSection({ factIdx, onFactChange }: NempoFactsSectionPr
             </p>
             <h2 className="text-xl font-extrabold leading-tight text-gray-900">
               Nempo.id{" "}
-              <span className="nempo-org-word">
-                Organizer
+              <span className="nempo-org-word block text-lg">
+                Creative Company
                 <svg className="nempo-org-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
                   <path d="M2 7 C 22 2, 38 9, 58 5 S 88 3, 98 6" fill="none" pathLength={100} />
                 </svg>
               </span>
             </h2>
             <p className="mt-1 text-[10px] font-semibold text-gray-500">
-              Satu tim kreatif, banyak ide seru.
+              Ide, kolaborasi, dan pengalaman untuk bisnis, brand, serta komunitas.
             </p>
           </div>
           <div className="relative grid h-[88px] w-[88px] shrink-0 place-items-center">
@@ -135,15 +135,15 @@ export function NempoFactsSection({ factIdx, onFactChange }: NempoFactsSectionPr
           </p>
           <h2 className="self-start text-2xl font-extrabold leading-tight text-gray-900 lg:text-3xl">
             Nempo.id{" "}
-            <span className="nempo-org-word">
-              Organizer
+            <span className="nempo-org-word block text-xl lg:text-2xl">
+              Creative Company
               <svg className="nempo-org-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
                 <path d="M2 7 C 22 2, 38 9, 58 5 S 88 3, 98 6" fill="none" pathLength={100} />
               </svg>
             </span>
           </h2>
           <p className="self-start text-xs leading-relaxed text-gray-500">
-            Satu tim kreatif, banyak ide seru.
+            Ide, kolaborasi, dan pengalaman untuk bisnis, brand, serta komunitas.
           </p>
           <div className="relative mt-1 grid h-36 w-full place-items-center lg:h-40">
             <img

@@ -20,7 +20,7 @@ export function EventCollaboration() {
         <img src={stagePhoto} alt="Pertunjukan musik di panggung terbuka dengan latar pegunungan" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="eo-collaboration-shade absolute inset-0 -z-10" />
         <div className="mx-auto flex min-h-[440px] max-w-6xl flex-col justify-end px-5 pb-9 pt-12 sm:min-h-[510px] sm:px-8 sm:pb-12">
-          <p className="mb-4 flex items-center gap-2 text-xs font-semibold"><Handshake className="size-4 text-accent" />Nempo.id · Event Organizer</p>
+          <p className="mb-4 flex items-center gap-2 text-xs font-semibold"><Handshake className="size-4 text-accent" />Nempo.id · Creative Company</p>
           <p className="mb-2 font-[family-name:var(--font-wed-hand)] text-xl text-accent sm:text-2xl">bikin tempatmu punya cerita</p>
           <h1 id="eo-collaboration-title" className="max-w-2xl text-balance text-[clamp(1.75rem,6vw,3rem)] font-extrabold leading-tight">{EVENT_COLLABORATION.title}</h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-background/90 sm:text-base">{EVENT_COLLABORATION.description}</p>

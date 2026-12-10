@@ -177,5 +177,5 @@ export function countBackupRows(data: Record<BackupTable, Record<string, unknown
 
 export function backupFileName(date: Date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, "0");
-  return `nempo-organizer-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.json`;
+  return `nempo-creative-company-backup-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.json`;
 }

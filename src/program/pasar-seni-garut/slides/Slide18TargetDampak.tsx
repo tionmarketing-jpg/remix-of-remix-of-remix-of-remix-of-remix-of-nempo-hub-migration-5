@@ -276,7 +276,7 @@ export default function Slide18TargetDampak() {
           <p style={{
             fontFamily:'var(--font-body,sans-serif)',
             color:'rgba(154,122,90,0.75)', fontSize:'1.2cqw',
-          }}>Creative Community &amp; Event Organizer</p>
+          }}>Creative Company &amp; Community</p>
         </div>
       </div>
 

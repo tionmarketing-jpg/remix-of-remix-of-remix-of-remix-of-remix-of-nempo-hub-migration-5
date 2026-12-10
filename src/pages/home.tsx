@@ -17,6 +17,7 @@ import { MomenDigitalShowcase } from "@/components/momen-digital-showcase";
 import { JeepHomeShowcase } from "@/components/jeep-home-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
+import { NempoServicesSection } from "@/components/nempo-services-section";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
@@ -242,8 +243,8 @@ const INFO_BANNERS = [
     id: "layanan",
     image: digitalGrowthBannerImage,
     alt: "Tim kreatif NEMPO berdiskusi konsep wedding, event, dan konten",
-    title: "Tumbuh bersama NEMPO Organizer.",
-    description: "Acara, wedding, sosmed, desain, sampai talent — semua ada di satu tim.",
+    title: "Tumbuh bersama NEMPO Creative Company.",
+    description: "Dari ide kreatif hingga pengalaman berkesan — satu tim untuk bisnis, brand, dan komunitasmu.",
     cta: "Lihat layanan & harga",
   },
 
@@ -945,7 +946,8 @@ export default function Home() {
         .home-section-service-promos { order: 20; }
         .home-section-jeep { order: 21; }
         .home-section-facts { order: 11; }
-        .home-section-upcoming { order: 12; }
+        .home-section-service-directory { order: 12; }
+        .home-section-upcoming { order: 13; }
         .home-section-partnership { order: 90; }
         .home-section-organizer { order: 110; }
         .home-section-partners { order: 120; }
@@ -964,6 +966,7 @@ export default function Home() {
 
         {/* ── Tahukah Anda ── */}
         <NempoFactsSection factIdx={factIdx} onFactChange={setFactIdx} />
+        <NempoServicesSection />
 
         {/* ── Event Mendatang spotlight ── */}
         <section className="home-section-upcoming relative">

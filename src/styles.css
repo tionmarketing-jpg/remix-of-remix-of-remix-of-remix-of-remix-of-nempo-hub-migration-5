@@ -15,6 +15,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.home-section-service-directory {
+  --color-primary: oklch(0.62 0.16 244);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-primary-border: var(--color-primary);
+  --color-foreground: oklch(0.26 0.035 244);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: var(--color-foreground);
+  --color-muted-foreground: oklch(0.5 0.025 244);
+  --color-border: oklch(0.9 0.02 244);
+  --color-secondary: oklch(0.95 0.035 185);
+  --color-secondary-foreground: oklch(0.43 0.09 185);
+  --color-accent: oklch(0.96 0.06 85);
+  --color-accent-foreground: oklch(0.46 0.085 75);
+  --color-ring: var(--color-primary);
+  letter-spacing: 0;
+}
+.dark .home-section-service-directory {
+  --color-primary: oklch(0.75 0.12 244);
+  --color-primary-foreground: oklch(0.2 0.025 244);
+  --color-foreground: oklch(0.96 0.01 244);
+  --color-card: oklch(0.25 0.025 244);
+  --color-muted-foreground: oklch(0.76 0.02 244);
+  --color-border: oklch(0.38 0.03 244);
+  --color-secondary: oklch(0.3 0.035 185);
+  --color-secondary-foreground: oklch(0.8 0.08 185);
+  --color-accent: oklch(0.32 0.04 85);
+  --color-accent-foreground: oklch(0.84 0.08 85);
+}
+
 .team-page {
   --color-background: oklch(0.985 0.002 160);
   --color-foreground: oklch(0.24 0.015 160);
@@ -2859,3 +2888,191 @@ html, body, #root {
   [data-testid="kasir-riwayat"] > li { grid-template-columns: minmax(0, 1fr); }
   [data-testid="kasir-preview-bill"] > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Dedicated product examples keep their original cafe and restaurant identities. */
+@theme inline {
+  --color-pv-ink: var(--pv-ink);
+  --color-pv-ink-foreground: var(--pv-ink-foreground);
+  --color-pv-bronze: var(--pv-bronze);
+  --color-pv-bronze-soft: var(--pv-bronze-soft);
+  --color-pv-latte: var(--pv-latte);
+  --color-pv-latte-soft: var(--pv-latte-soft);
+  --color-pv-menu-ink: var(--pv-menu-ink);
+  --color-pv-menu-red: var(--pv-menu-red);
+  --color-pv-menu-paper: var(--pv-menu-paper);
+}
+.public-digital-preview {
+  --pv-ink: oklch(20% 0.004 70);
+  --pv-ink-foreground: oklch(94% 0.01 80);
+  --pv-bronze: oklch(52% 0.065 70);
+  --pv-bronze-soft: oklch(78% 0.075 68);
+  --pv-latte: oklch(84% 0.05 68);
+  --pv-latte-soft: oklch(91.5% 0.035 72);
+  --pv-menu-ink: oklch(0% 0 0);
+  --pv-menu-paper: oklch(97% 0.015 85);
+  --pv-menu-red: oklch(54% 0.21 25);
+  --color-background: oklch(96.2% 0.008 80);
+  --color-foreground: oklch(22% 0 0);
+  --color-card: oklch(98.5% 0.004 80);
+  --color-card-foreground: var(--color-foreground);
+  --color-primary: oklch(22% 0 0);
+  --color-primary-foreground: var(--color-background);
+  --color-secondary: oklch(92.5% 0.012 80);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-muted-foreground: oklch(48% 0.012 70);
+  --color-border: oklch(84% 0.015 70);
+  --color-ring: var(--pv-bronze);
+  color: var(--color-foreground);
+  letter-spacing: 0;
+}
+.public-digital-preview .font-logo { font-family: "Plus Jakarta Sans", sans-serif; }
+.public-digital-preview .font-display { font-family: Georgia, serif; }
+.public-digital-preview .creator-skip-link { position: fixed; top: -100px; left: 12px; z-index: 100; }
+.public-digital-preview .creator-skip-link:focus { top: 12px; background: var(--pv-ink); color: var(--pv-ink-foreground); padding: 12px; }
+/* Sample link-bio page: scattered coffee-bean illustration, drawn as a mask so its colour follows the bronze token. */
+.creator-bean-pattern {
+  position: relative;
+  isolation: isolate;
+}
+
+.creator-bean-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--pv-bronze);
+  opacity: var(--bean-opacity, 0.16);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill-rule='evenodd'%3E%3Cpath transform='translate%2830 34%29 rotate%28-28%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%28108 26%29 rotate%2840%29 scale%28.7%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%2884 88%29 rotate%2812%29 scale%281.15%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%2824 116%29 rotate%2864%29 scale%28.8%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%28132 128%29 rotate%28-50%29 scale%28.6%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3C/svg%3E") 0 0 / 150px 150px repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill-rule='evenodd'%3E%3Cpath transform='translate%2830 34%29 rotate%28-28%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%28108 26%29 rotate%2840%29 scale%28.7%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%2884 88%29 rotate%2812%29 scale%281.15%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%2824 116%29 rotate%2864%29 scale%28.8%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3Cpath transform='translate%28132 128%29 rotate%28-50%29 scale%28.6%29' d='M0-16A11 16 0 1 1 0 16A11 16 0 1 1 0-16ZM1.5-14C-6-6 6 4-1.5 14C3 5-7-5 1.5-14Z'/%3E%3C/svg%3E") 0 0 / 150px 150px repeat;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .creator-bean-pattern::before {
+    display: none;
+  }
+}
+
+/* Sample digital menu book: cinematic black stage with a soft red glow, so floating food photos (shot on black) blend in. */
+.creator-menu-grid {
+  background-color: var(--pv-menu-ink);
+  background-image:
+    radial-gradient(60% 40% at 85% 10%, color-mix(in oklab, var(--pv-menu-red) 28%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 0% 60%, color-mix(in oklab, var(--pv-menu-red) 16%, transparent), transparent 70%);
+}
+.creator-menu-float {
+  animation: creator-menu-float 6s ease-in-out infinite;
+}
+@keyframes creator-menu-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creator-menu-float { animation: none; }
+}
+
+/* Menu book dish names and chapter titles: a red glow keeps sweeping across the paper-coloured text.
+   Solid text stays the baseline for reduced motion, forced colors and browsers without text clipping. */
+.creator-menu-shine {
+  color: var(--pv-menu-paper);
+}
+@supports (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    .creator-menu-shine {
+      background-image: linear-gradient(
+        100deg,
+        var(--pv-menu-paper) 0%,
+        var(--pv-menu-paper) 30%,
+        color-mix(in oklab, var(--pv-menu-red) 45%, var(--pv-menu-paper)) 40%,
+        var(--pv-menu-red) 50%,
+        color-mix(in oklab, var(--pv-menu-red) 45%, var(--pv-menu-paper)) 60%,
+        var(--pv-menu-paper) 70%,
+        var(--pv-menu-paper) 100%
+      );
+      background-size: 250% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: creator-menu-shine 4.5s linear infinite;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .creator-menu-shine {
+    background-image: none;
+    background-clip: border-box;
+    color: CanvasText;
+    animation: none;
+  }
+}
+/* Link-bio sample text: a bronze sheen sweeps across dark text on the latte surface. --shine-base sets the resting colour. */
+.creator-bio-shine {
+  color: var(--shine-base, var(--color-foreground));
+}
+.creator-bio-shine-primary {
+  --shine-base: var(--color-primary);
+}
+@supports (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    .creator-bio-shine {
+      background-image: linear-gradient(
+        100deg,
+        var(--shine-base, var(--color-foreground)) 0%,
+        var(--shine-base, var(--color-foreground)) 32%,
+        var(--pv-bronze) 50%,
+        var(--shine-base, var(--color-foreground)) 68%,
+        var(--shine-base, var(--color-foreground)) 100%
+      );
+      background-size: 250% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: creator-menu-shine 5s linear infinite;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .creator-bio-shine {
+    background-image: none;
+    background-clip: border-box;
+    color: CanvasText;
+    animation: none;
+  }
+}
+@keyframes creator-menu-shine {
+  from { background-position: 125% 0; }
+  to { background-position: -125% 0; }
+}
+
+/* Animated package frames use transform-only light movement, never moving the content. */
+.home-section-service-directory {
+  --offer-light: oklch(0.76 0.14 225);
+  --offer-shadow: 0 10px 30px -24px color-mix(in oklab, var(--color-primary) 55%, transparent);
+  --offer-menu-ink: oklch(0.16 0.01 30);
+  --offer-menu-paper: oklch(0.97 0.015 85);
+  --offer-pdf-surface: oklch(0.95 0.01 245);
+}
+.nempo-offer-frame { position: relative; isolation: isolate; border: 1px solid var(--color-border); box-shadow: var(--offer-shadow); }
+.nempo-offer-frame > :not(.nempo-offer-ring) { position: relative; z-index: 1; }
+.nempo-offer-ring { position: absolute; inset: -2px; z-index: 2; overflow: hidden; border-radius: 9px; padding: 2px; pointer-events: none; mask: linear-gradient(var(--offer-mask) 0 0) content-box, linear-gradient(var(--offer-mask) 0 0); mask-composite: exclude; -webkit-mask: linear-gradient(var(--offer-mask) 0 0) content-box, linear-gradient(var(--offer-mask) 0 0); -webkit-mask-composite: xor; }
+.nempo-offer-ring::before { content: ""; position: absolute; left: 50%; top: 50%; width: 320%; aspect-ratio: 1; background: conic-gradient(transparent 0turn 0.7turn, var(--offer-light) 0.83turn, var(--color-primary) 0.92turn, transparent 1turn); transform: translate(-50%, -50%) rotate(0deg); }
+.nempo-offer-featured { border-color: var(--color-primary); }
+.nempo-offer-frame { --offer-mask: oklch(1 0 0); --offer-light: oklch(0.76 0.14 225); }
+.nempo-offer-frame[data-offer="menu-digital"] { --offer-light: oklch(0.76 0.15 175); }
+.nempo-offer-frame[data-offer="menu-pdf"] { --offer-light: oklch(0.8 0.15 80); }
+.nempo-offer-featured .nempo-offer-ring::before { animation-delay: -2s; }
+.nempo-offer-preview { height: 148px; }
+.nempo-offer-preview-menu { background: var(--offer-menu-ink); color: var(--offer-menu-paper); }
+.nempo-offer-preview-pdf { background: var(--offer-pdf-surface); }
+@media (prefers-reduced-motion: no-preference) { .nempo-offer-ring::before { animation: nempoOfferTurn 7s linear infinite; } }
+@keyframes nempoOfferTurn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .nempo-offer-ring { display: none; } }
+.home-section-service-directory :is(.text-primary, .nempo-offer-preview-bio .text-primary) { color: var(--color-primary); }
+.home-section-service-directory :is(h2, h3, .text-foreground) { color: var(--color-foreground); }
+.home-section-service-directory .text-muted-foreground { color: var(--color-muted-foreground); }
+.home-section-service-directory .bg-primary { background-color: var(--color-primary); color: var(--color-primary-foreground); }
+.home-section-service-directory .bg-card { background-color: var(--color-card); }
+.home-section-service-directory .text-card-foreground { color: var(--color-card-foreground); }
+.public-menu-preview { color: var(--pv-menu-paper); }
+.public-menu-preview :is(p, button, a) { color: inherit; }
+.public-menu-preview .text-pv-menu-red { color: var(--pv-menu-red); }
+.public-menu-preview .bg-pv-menu-red { background-color: var(--pv-menu-red); color: var(--pv-menu-paper); }
+.public-menu-preview .bg-pv-menu-ink\/85 { background-color: color-mix(in oklab, var(--pv-menu-ink) 85%, transparent); }

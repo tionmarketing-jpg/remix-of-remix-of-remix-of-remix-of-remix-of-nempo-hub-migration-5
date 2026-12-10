@@ -21,7 +21,7 @@ export function Sidebar({ onLogout }: { onLogout:()=>void }) {
       <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#f2e5d2] text-[#70452b] shadow-sm">
         <img src="/Assets/Logo/nempo-new.webp" alt="" className="h-7 w-7 object-contain" onError={e=>{e.currentTarget.style.display='none';}} />
       </div>
-      <div><div className="text-[15px] font-bold tracking-tight text-[#fffaf3]">NEMPO <span className="text-[#d8b982]">ORGANIZER</span></div><div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[.2em] text-[#c9b9a6]">Admin CMS</div></div>
+      <div className="min-w-0"><div className="text-[15px] font-bold text-[#fffaf3]">NEMPO <span className="block text-[13px] text-[#d8b982]">Creative Company</span></div><div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[.2em] text-[#c9b9a6]">Admin CMS</div></div>
     </Link>
     <nav className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-3 py-5">
       {navGroups.map((group,i)=><section key={group.label}>

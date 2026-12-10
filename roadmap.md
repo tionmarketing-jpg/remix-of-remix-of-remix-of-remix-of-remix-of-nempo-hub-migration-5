@@ -1,6 +1,16 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Current requests
+- [x] Hilangkan kotak bersarang di kartu harga; cuplikan preview menyatu dengan kartu paket.
+- [x] Menu Digital adalah situs menu tanpa barcode/QR; sesuaikan ikon dan penawaran.
+- [x] Sesuaikan cuplikan depan Menu PDF dengan frame dan identitas usaha seperti Kopi Karsa.
+- [x] Batasi cahaya berjalan hanya di border kartu dengan warna berbeda, tanpa menyapu isi.
+- [x] Pasang cuplikan preview asli GitHub pada tiap kartu, terhubung ke halaman preview masing-masing.
+- [x] Hapus kalimat Belum tahu yang paling cocok dari bagian paket.
+- [x] Percantik kartu paket dengan bingkai bergerak dan judul bergaya Segera Hadir.
+- [x] Periksa repo preview yang diberikan, usulkan harga Menu PDF, dan tambahkan halaman khusus preview dari penawaran.
+- [x] Tampilkan penawaran inti berharga Link Bio, Menu Digital, dan Menu PDF di bawah Kenal Lebih Dekat; jangan ulangi grid menu layanan.
+- [x] Perbarui Kenal Lebih Dekat dan audit semua halaman: ganti Organizer sebagai nama perusahaan menjadi Creative Company, pertahankan nama layanan EO/WO.
 - [ ] Perbaiki penyimpanan admin GGS di Vercel: situs live terbukti masih memilih Lovable Cloud dan `/api/ggs/cms` menjawab 503, sehingga perubahan tidak dapat disimpan. Deteksi koneksi Vercel Blob Production, dukung nama variabel khusus GGS, tampilkan diagnosis yang tepat, lalu uji simpan-baca ulang tanpa menghapus data.
 - [x] Pindahkan Crew dari beranda ke Kalamuda Community; ponsel/laptop menampilkan semua foto tanpa error.
 - [x] Samakan ikon menu Rekomendasi: ganti gambar rambut bawaan dengan ikon khusus yang serasi dengan ikon menu GGS lain dan verifikasi di ponsel/laptop.

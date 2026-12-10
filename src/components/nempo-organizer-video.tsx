@@ -31,8 +31,8 @@ interface NempoOrganizerVideoProps {
 export function NempoOrganizerVideo({
   src,
   poster,
-  label = "NEMPO Organizer — dari ide menjadi karya nyata",
-  sectionLabel = "Video NEMPO Organizer",
+  label = "NEMPO Creative Company — dari ide menjadi karya nyata",
+  sectionLabel = "Video NEMPO Creative Company",
   className = "home-section-organizer-video",
   active = true,
   videoClassName = "block aspect-video w-full bg-muted object-contain",
@@ -186,7 +186,7 @@ export function NempoOrganizerVideo({
           aria-label="Video belum bisa dibuka. Ketuk untuk mencoba lagi."
           className="absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-hidden bg-primary px-4 py-3 text-center text-primary-foreground"
         >
-          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] opacity-80">NEMPO Organizer</span>
+          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] opacity-80">NEMPO Creative Company</span>
           <span className="text-base font-bold leading-tight sm:text-xl">Dari ide menjadi acara yang berkesan</span>
           <span className="flex max-w-md flex-wrap justify-center gap-1.5">
             {NEMPO_VIDEO_FALLBACK_SERVICES.map((service) => (

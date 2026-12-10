@@ -20,7 +20,7 @@ const slides = [
     id: "wedding",
     eyebrow: "Wedding Organizer",
     title: "Wedding impian, Nempo yang urus.",
-    description: "Tim organizer kami siap bantu dari persiapan hingga hari bahagia.",
+    description: "Tim kreatif kami siap bantu dari persiapan hingga hari bahagia.",
     action: "Konsultasi Wedding",
     image: `${import.meta.env.BASE_URL}images/invitation-story.jpg`,
     Icon: Heart,

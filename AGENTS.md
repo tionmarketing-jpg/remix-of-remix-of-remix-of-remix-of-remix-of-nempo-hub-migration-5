@@ -33,3 +33,6 @@ use the editor.
 - Visitor-access integration tests call the connected Data API with the publishable key only; why: privileged SQL checks alone cannot verify the access a real visitor receives.
 - The legacy CSS transform marks only Nempo Creative Team's own declarations important, including when merged into layered bundles; why: deployment chunk ordering must not override the preview's team design, while the carousel's inline movement remains free.
 - Render the existing Crew carousel in the community page, with an explicit community leaf route mounting NempoShell; why: preserve member photos and interactions while keeping the homepage free of the Crew section and giving the community its own metadata.
+- Keep the three homepage digital offers and order-message pricing in browser-safe data, rendered directly after the company introduction; why: the homepage promotes priced products without duplicating the navigation grid.
+
+- Product examples use dedicated leaf routes outside the shared site shell and immutable media pointers; why: each preview opens as a focused example without downloading its full media on the homepage.
