@@ -126,51 +126,6 @@
     "sha256": "6660fba02141fd426eced0ac83ee6e4588d92775f70be12acc24696064a09877"
   },
   {
-    "pointer": "src/assets/tahun-baru-busana-gambyong.webp.asset.json",
-    "filename": "tahun-baru-busana-gambyong.webp",
-    "source_url": "/__l5e/assets-v1/6fd8216b-40bd-4ac5-81fb-0e8a10b42a9b/14-tahun-baru-busana-gambyong.webp",
-    "url": "/__l5e/assets-v1/6fd8216b-40bd-4ac5-81fb-0e8a10b42a9b/14-tahun-baru-busana-gambyong.webp",
-    "size": 138792,
-    "content_type": "image/webp",
-    "sha256": "a661cad8c53de22363990629fa751ff3d9644bcf199983108932404ebf56c8ff"
-  },
-  {
-    "pointer": "src/assets/tahun-baru-busana-pendet.webp.asset.json",
-    "filename": "tahun-baru-busana-pendet.webp",
-    "source_url": "/__l5e/assets-v1/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
-    "url": "/__l5e/assets-v1/5b58dbab-b0bf-48ce-9d48-eccc0eda22ee/15-tahun-baru-busana-pendet.webp",
-    "size": 158638,
-    "content_type": "image/webp",
-    "sha256": "4713f60f9a8e713e74f7f4937a6669ff7946f8db8d650f9ea0360f70dea92a4e"
-  },
-  {
-    "pointer": "src/assets/tahun-baru-busana-sajojo.webp.asset.json",
-    "filename": "tahun-baru-busana-sajojo.webp",
-    "source_url": "/__l5e/assets-v1/946302d5-2943-469d-ba16-b454eeeac4cd/16-tahun-baru-busana-sajojo.webp",
-    "url": "/__l5e/assets-v1/946302d5-2943-469d-ba16-b454eeeac4cd/16-tahun-baru-busana-sajojo.webp",
-    "size": 197880,
-    "content_type": "image/webp",
-    "sha256": "f0655dceb384c574889f64b7e6ff4452e013a23fb8826bf8d78848c0e8d3128d"
-  },
-  {
-    "pointer": "src/assets/tahun-baru-penutup-penari.jpeg.asset.json",
-    "filename": "tahun-baru-penutup-penari.jpeg",
-    "source_url": "/__l5e/assets-v1/cc4a82e2-17f6-4b47-9695-dcd60e5aca28/17-tahun-baru-penutup-penari.jpeg",
-    "url": "/__l5e/assets-v1/cc4a82e2-17f6-4b47-9695-dcd60e5aca28/17-tahun-baru-penutup-penari.jpeg",
-    "size": 226438,
-    "content_type": "image/jpeg",
-    "sha256": "d62714695b205151122ebe773a376f44865f46092e09c8d661f598d1845cb38f"
-  },
-  {
-    "pointer": "src/assets/tahun-baru-sampul-penari.webp.asset.json",
-    "filename": "tahun-baru-sampul-penari.webp",
-    "source_url": "/__l5e/assets-v1/a1def937-60c9-4bf4-8311-6bb360293a04/18-tahun-baru-sampul-penari.webp",
-    "url": "/__l5e/assets-v1/a1def937-60c9-4bf4-8311-6bb360293a04/18-tahun-baru-sampul-penari.webp",
-    "size": 158668,
-    "content_type": "image/webp",
-    "sha256": "7544a706d97d71e1c0fc25f59c4ea6b12184ecca114d898fdfadf25536d56ed7"
-  },
-  {
     "pointer": "src/assets/temu-tarung-instagram.webp.asset.json",
     "filename": "temu-tarung-instagram.webp",
     "source_url": "/__l5e/assets-v1/eabe0857-5a8e-4fc7-88b9-a3aaf58f0a70/19-temu-tarung-instagram.webp",

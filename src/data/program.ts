@@ -1,5 +1,4 @@
 import PASAR_SENI_SLIDES from "@/program/pasar-seni-garut/manifest.json";
-import { SLIDE_TAHUN_BARU, TAHUN_BARU_BUDAYA } from "./tahun-baru-budaya";
 /** Browser-safe list of Nempo programs shown on /program. No access codes live here. */
 export type ProgramNempo = {
   slug: string;
@@ -66,25 +65,6 @@ export const PROGRAM_NEMPO: ProgramNempo[] = [
     sorotan: ["Raksa Leuweung · Hulu", "Raksa Cai · Cimanuk & Situ", "Raksa Basisir · Pesisir Selatan", "Raksa Runtah · Minim Sampah"],
     tautanWeb: "/raksa-bumi",
     jenis: "Situs web",
-  },
-  {
-    slug: TAHUN_BARU_BUDAYA.slug,
-    judul: TAHUN_BARU_BUDAYA.judul,
-    tagline: TAHUN_BARU_BUDAYA.tagline,
-    ringkas:
-      "Pertunjukan lima tarian Nusantara oleh 12 penari Saduli Ragap Present.",
-    mitra: TAHUN_BARU_BUDAYA.mitra,
-    tahun: TAHUN_BARU_BUDAYA.tahun,
-    lokasi: TAHUN_BARU_BUDAYA.lokasi,
-    sampul: TAHUN_BARU_BUDAYA.sampul,
-    jumlahSlide: SLIDE_TAHUN_BARU.length,
-    terkunci: true,
-    dokumen: "konsep",
-    sorotan: [
-      "Paket Pertunjukan untuk Acara Anda",
-      "12 Penari · Lima Tarian Daerah",
-      "Rencana Lokasi Hotel Harmoni Garut",
-    ],
   },
 ];
 

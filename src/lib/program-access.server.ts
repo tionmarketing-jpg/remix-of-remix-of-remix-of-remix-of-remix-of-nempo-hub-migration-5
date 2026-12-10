@@ -1,7 +1,6 @@
 /** Server-only access codes for locked program proposals. Never import from browser code. */
 const KODE_PROGRAM: Record<string, string> = {
   "pasar-seni-garut": "121212",
-  "tahun-baru-budaya-garut": "121212",
 };
 
 /** Server-only: the access code itself, for deriving a fallback session key. */

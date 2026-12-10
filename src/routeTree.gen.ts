@@ -44,7 +44,6 @@ import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
-import { Route as ProgramTahunBaruBudayaGarutRouteImport } from './routes/program.tahun-baru-budaya-garut'
 import { Route as RaksaBumiProgramIdRouteImport } from './routes/raksa-bumi_.$programId'
 import { Route as RaksaBumiGabungRouteImport } from './routes/raksa-bumi_.gabung'
 import { Route as RaksaBumiJadwalRouteImport } from './routes/raksa-bumi_.jadwal'
@@ -255,12 +254,6 @@ const ProgramPasarSeniGarutRoute = ProgramPasarSeniGarutRouteImport.update({
   path: '/program/pasar-seni-garut',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProgramTahunBaruBudayaGarutRoute =
-  ProgramTahunBaruBudayaGarutRouteImport.update({
-    id: '/program/tahun-baru-budaya-garut',
-    path: '/program/tahun-baru-budaya-garut',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const RaksaBumiProgramIdRoute = RaksaBumiProgramIdRouteImport.update({
   id: '/raksa-bumi_/$programId',
   path: '/raksa-bumi/$programId',
@@ -480,7 +473,6 @@ export interface FileRoutesByFullPath {
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
   '/raksa-bumi/jadwal': typeof RaksaBumiJadwalRoute
@@ -552,7 +544,6 @@ export interface FileRoutesByTo {
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
   '/raksa-bumi/jadwal': typeof RaksaBumiJadwalRoute
@@ -625,7 +616,6 @@ export interface FileRoutesById {
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
-  '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi_/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi_/gabung': typeof RaksaBumiGabungRoute
   '/raksa-bumi_/jadwal': typeof RaksaBumiJadwalRoute
@@ -699,7 +689,6 @@ export interface FileRouteTypes {
     | '/cms/$'
     | '/garut-beans/$'
     | '/program/pasar-seni-garut'
-    | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi/$programId'
     | '/raksa-bumi/gabung'
     | '/raksa-bumi/jadwal'
@@ -771,7 +760,6 @@ export interface FileRouteTypes {
     | '/cms/$'
     | '/garut-beans/$'
     | '/program/pasar-seni-garut'
-    | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi/$programId'
     | '/raksa-bumi/gabung'
     | '/raksa-bumi/jadwal'
@@ -843,7 +831,6 @@ export interface FileRouteTypes {
     | '/cms/$'
     | '/garut-beans/$'
     | '/program/pasar-seni-garut'
-    | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi_/$programId'
     | '/raksa-bumi_/gabung'
     | '/raksa-bumi_/jadwal'
@@ -915,7 +902,6 @@ export interface RootRouteChildren {
   ApiBackupRoute: typeof ApiBackupRoute
   CmsSplatRoute: typeof CmsSplatRoute
   ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
-  ProgramTahunBaruBudayaGarutRoute: typeof ProgramTahunBaruBudayaGarutRoute
   RaksaBumiProgramIdRoute: typeof RaksaBumiProgramIdRoute
   RaksaBumiGabungRoute: typeof RaksaBumiGabungRoute
   RaksaBumiJadwalRoute: typeof RaksaBumiJadwalRoute
@@ -1186,13 +1172,6 @@ declare module '@tanstack/react-router' {
       path: '/program/pasar-seni-garut'
       fullPath: '/program/pasar-seni-garut'
       preLoaderRoute: typeof ProgramPasarSeniGarutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/program/tahun-baru-budaya-garut': {
-      id: '/program/tahun-baru-budaya-garut'
-      path: '/program/tahun-baru-budaya-garut'
-      fullPath: '/program/tahun-baru-budaya-garut'
-      preLoaderRoute: typeof ProgramTahunBaruBudayaGarutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/raksa-bumi_/$programId': {
@@ -1534,7 +1513,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBackupRoute: ApiBackupRoute,
   CmsSplatRoute: CmsSplatRoute,
   ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
-  ProgramTahunBaruBudayaGarutRoute: ProgramTahunBaruBudayaGarutRoute,
   RaksaBumiProgramIdRoute: RaksaBumiProgramIdRoute,
   RaksaBumiGabungRoute: RaksaBumiGabungRoute,
   RaksaBumiJadwalRoute: RaksaBumiJadwalRoute,

@@ -5,10 +5,6 @@ describe("program proposal access code", () => {
   it("opens Pasar Seni Garut with 121212", () => {
     expect(cocokkanKodeProgram("pasar-seni-garut", "121212")).toBe(true);
   });
-  it("opens Gema Budaya Nusantara Tahun Baru with 121212", () => {
-    expect(cocokkanKodeProgram("tahun-baru-budaya-garut", "121212")).toBe(true);
-    expect(cocokkanKodeProgram("tahun-baru-budaya-garut", "000000")).toBe(false);
-  });
   it("ignores spaces typed around the code", () => {
     expect(cocokkanKodeProgram("pasar-seni-garut", " 121212 ")).toBe(true);
   });
