@@ -1144,7 +1144,7 @@ CREATE INDEX IF NOT EXISTS team_payroll_person_id_idx ON public.team_payroll USI
 CREATE INDEX IF NOT EXISTS team_tasks_person_id_idx ON public.team_tasks USING btree (person_id);
 CREATE INDEX IF NOT EXISTS team_worksheet_backups_created_idx ON public.team_worksheet_backups USING btree (created_at);
 
--- 6. Functions (14)
+-- 6. Functions (12)
 CREATE OR REPLACE FUNCTION public.cek_donasi_bibit(_kode text)
  RETURNS SETOF donasi_bibit
  LANGUAGE sql
@@ -1171,64 +1171,6 @@ END;
 $function$;
 REVOKE ALL ON FUNCTION public."create_team_worksheet_backup"() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public."create_team_worksheet_backup"() TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.ggs_consume_recommendation_limit(ip_hash text)
- RETURNS boolean
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-DECLARE
-  who text;
-  hits integer;
-BEGIN
-  who := 'ai:' || coalesce(nullif(ip_hash, ''), 'unknown');
-  IF length(ip_hash) > 64 THEN
-    RAISE EXCEPTION 'Tanda pengunjung tidak valid';
-  END IF;
-  PERFORM pg_advisory_xact_lock(hashtext(who));
-  SELECT count(*) INTO hits
-  FROM public.ggs_booking_hits
-  WHERE ggs_booking_hits.ip_hash = who
-    AND ggs_booking_hits.created_at > now() - interval '15 minutes';
-  IF hits >= 5 THEN
-    RETURN false;
-  END IF;
-  INSERT INTO public.ggs_booking_hits (ip_hash, created_at)
-  VALUES (who, now());
-  RETURN true;
-END;
-$function$;
-REVOKE ALL ON FUNCTION public."ggs_consume_recommendation_limit"(ip_hash text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."ggs_consume_recommendation_limit"(ip_hash text) TO service_role;
-
-CREATE OR REPLACE FUNCTION public.ggs_receive_booking(payload jsonb, ip_hash text)
- RETURNS text
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-DECLARE hits integer;
-DECLARE who text;
-DECLARE bkey text;
-BEGIN
-  IF payload IS NULL OR jsonb_typeof(payload) <> 'object' OR NOT (payload ? 'id') THEN
-    RAISE EXCEPTION 'Isian booking tidak valid';
-  END IF;
-  who := coalesce(ip_hash, 'unknown');
-  SELECT count(*) INTO hits FROM public.ggs_booking_hits
-   WHERE ggs_booking_hits.ip_hash = who AND ggs_booking_hits.created_at > now() - interval '15 minutes';
-  IF hits >= 3 THEN RETURN NULL; END IF;
-  INSERT INTO public.ggs_booking_hits (ip_hash, created_at) VALUES (who, now());
-  bkey := 'booking:' || (payload->>'id');
-  INSERT INTO public.ggs_cms (key, data, updated_at)
-  VALUES (bkey, payload, now())
-  ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, updated_at = now();
-  RETURN bkey;
-END;
-$function$;
-REVOKE ALL ON FUNCTION public."ggs_receive_booking"(payload jsonb, ip_hash text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."ggs_receive_booking"(payload jsonb, ip_hash text) TO anon, authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.grant_allowlisted_admin()
  RETURNS trigger

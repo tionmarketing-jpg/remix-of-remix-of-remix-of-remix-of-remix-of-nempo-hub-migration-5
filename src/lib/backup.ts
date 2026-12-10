@@ -43,13 +43,12 @@ export const BACKUP_TABLES = [
   "transportasi",
   "vouchers",
   "wisata",
-  "ggs_cms",
   "yearbook_photo_submissions",
 ] as const satisfies readonly TableName[];
 
 // GGS cashier transactions stay out: they belong to the GGS admin alone and no signed-in Nempo account can read them.
 // Authentication grants, recursive worksheet snapshot history and the refreshable Google Maps point cache are deliberately never exported.
-type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist" | "profiles" | "team_members" | "team_access_roles" | "team_worksheet_backups" | "raksa_titik_sampah" | "ggs_sales" | "ggs_booking_hits" | "_seed_loader">;
+type MissingTables = Exclude<keyof Tables, (typeof BACKUP_TABLES)[number] | "user_roles" | "admin_allowlist" | "profiles" | "team_members" | "team_access_roles" | "team_worksheet_backups" | "raksa_titik_sampah" | "ggs_sales" | "ggs_booking_hits" | "ggs_cms" | "_seed_loader">;
 // Compile-time guard: errors when a database table is missing from BACKUP_TABLES.
 const _allTablesCovered: [MissingTables] extends [never] ? true : MissingTables = true;
 void _allTablesCovered;

@@ -5,7 +5,7 @@ Dua berkas ini menyiapkan seluruh database aplikasi di project Supabase milik se
 | Berkas | Isi |
 | --- | --- |
 | `01-schema.sql` | 48 tabel, 13 fungsi, 88 aturan akses, hak akses, dan 4 folder penyimpanan |
-| `02-seed.sql` | Isi awal: CMS GGS (jadwal, diskon, layanan), daftar email admin, konten situs, harga dasar tim |
+| `02-seed.sql` | Isi awal: daftar email admin, konten situs, harga dasar tim |
 
 Keduanya aman dijalankan berulang: tidak ada yang dihapus dan data yang sudah ada tidak ditimpa.
 

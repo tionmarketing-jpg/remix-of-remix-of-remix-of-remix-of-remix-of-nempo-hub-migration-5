@@ -2013,14 +2013,6 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
-      ggs_consume_recommendation_limit: {
-        Args: { ip_hash: string }
-        Returns: boolean
-      }
-      ggs_receive_booking: {
-        Args: { ip_hash: string; payload: Json }
-        Returns: string
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
