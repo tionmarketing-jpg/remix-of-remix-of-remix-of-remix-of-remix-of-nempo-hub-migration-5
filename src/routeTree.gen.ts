@@ -42,6 +42,9 @@ import { Route as ApiBackupRouteImport } from './routes/api/backup'
 import { Route as CmsIndexRouteImport } from './routes/cms.index'
 import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
+import { Route as PreviewLinkBioRouteImport } from './routes/preview.link-bio'
+import { Route as PreviewMenuDigitalRouteImport } from './routes/preview.menu-digital'
+import { Route as PreviewMenuPdfRouteImport } from './routes/preview.menu-pdf'
 import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
 import { Route as RaksaBumiProgramIdRouteImport } from './routes/raksa-bumi_.$programId'
@@ -243,6 +246,21 @@ const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
   id: '/$',
   path: '/$',
   getParentRoute: () => GarutBeansRoute,
+} as any)
+const PreviewLinkBioRoute = PreviewLinkBioRouteImport.update({
+  id: '/preview/link-bio',
+  path: '/preview/link-bio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewMenuDigitalRoute = PreviewMenuDigitalRouteImport.update({
+  id: '/preview/menu-digital',
+  path: '/preview/menu-digital',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewMenuPdfRoute = PreviewMenuPdfRouteImport.update({
+  id: '/preview/menu-pdf',
+  path: '/preview/menu-pdf',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramIndexRoute = ProgramIndexRouteImport.update({
   id: '/program/',
@@ -472,6 +490,9 @@ export interface FileRoutesByFullPath {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/preview/link-bio': typeof PreviewLinkBioRoute
+  '/preview/menu-digital': typeof PreviewMenuDigitalRoute
+  '/preview/menu-pdf': typeof PreviewMenuPdfRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
@@ -543,6 +564,9 @@ export interface FileRoutesByTo {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/preview/link-bio': typeof PreviewLinkBioRoute
+  '/preview/menu-digital': typeof PreviewMenuDigitalRoute
+  '/preview/menu-pdf': typeof PreviewMenuPdfRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi/gabung': typeof RaksaBumiGabungRoute
@@ -615,6 +639,9 @@ export interface FileRoutesById {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
+  '/preview/link-bio': typeof PreviewLinkBioRoute
+  '/preview/menu-digital': typeof PreviewMenuDigitalRoute
+  '/preview/menu-pdf': typeof PreviewMenuPdfRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/raksa-bumi_/$programId': typeof RaksaBumiProgramIdRoute
   '/raksa-bumi_/gabung': typeof RaksaBumiGabungRoute
@@ -688,6 +715,9 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
+    | '/preview/link-bio'
+    | '/preview/menu-digital'
+    | '/preview/menu-pdf'
     | '/program/pasar-seni-garut'
     | '/raksa-bumi/$programId'
     | '/raksa-bumi/gabung'
@@ -759,6 +789,9 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
+    | '/preview/link-bio'
+    | '/preview/menu-digital'
+    | '/preview/menu-pdf'
     | '/program/pasar-seni-garut'
     | '/raksa-bumi/$programId'
     | '/raksa-bumi/gabung'
@@ -830,6 +863,9 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
+    | '/preview/link-bio'
+    | '/preview/menu-digital'
+    | '/preview/menu-pdf'
     | '/program/pasar-seni-garut'
     | '/raksa-bumi_/$programId'
     | '/raksa-bumi_/gabung'
@@ -901,6 +937,9 @@ export interface RootRouteChildren {
   ApiSplatRoute: typeof ApiSplatRoute
   ApiBackupRoute: typeof ApiBackupRoute
   CmsSplatRoute: typeof CmsSplatRoute
+  PreviewLinkBioRoute: typeof PreviewLinkBioRoute
+  PreviewMenuDigitalRoute: typeof PreviewMenuDigitalRoute
+  PreviewMenuPdfRoute: typeof PreviewMenuPdfRoute
   ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
   RaksaBumiProgramIdRoute: typeof RaksaBumiProgramIdRoute
   RaksaBumiGabungRoute: typeof RaksaBumiGabungRoute
@@ -1159,6 +1198,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/garut-beans/$'
       preLoaderRoute: typeof GarutBeansSplatRouteImport
       parentRoute: typeof GarutBeansRoute
+    }
+    '/preview/link-bio': {
+      id: '/preview/link-bio'
+      path: '/preview/link-bio'
+      fullPath: '/preview/link-bio'
+      preLoaderRoute: typeof PreviewLinkBioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/menu-digital': {
+      id: '/preview/menu-digital'
+      path: '/preview/menu-digital'
+      fullPath: '/preview/menu-digital'
+      preLoaderRoute: typeof PreviewMenuDigitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preview/menu-pdf': {
+      id: '/preview/menu-pdf'
+      path: '/preview/menu-pdf'
+      fullPath: '/preview/menu-pdf'
+      preLoaderRoute: typeof PreviewMenuPdfRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/program/': {
       id: '/program/'
@@ -1512,6 +1572,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSplatRoute: ApiSplatRoute,
   ApiBackupRoute: ApiBackupRoute,
   CmsSplatRoute: CmsSplatRoute,
+  PreviewLinkBioRoute: PreviewLinkBioRoute,
+  PreviewMenuDigitalRoute: PreviewMenuDigitalRoute,
+  PreviewMenuPdfRoute: PreviewMenuPdfRoute,
   ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
   RaksaBumiProgramIdRoute: RaksaBumiProgramIdRoute,
   RaksaBumiGabungRoute: RaksaBumiGabungRoute,
