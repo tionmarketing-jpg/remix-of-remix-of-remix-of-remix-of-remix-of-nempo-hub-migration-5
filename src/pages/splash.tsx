@@ -165,9 +165,9 @@ export default function SplashScreen({ onDone }: Props) {
             <div style={{
               fontFamily: "'Plus Jakarta Sans','Inter',sans-serif",
               fontWeight: 600, fontSize: 11, color: "rgba(255,255,255,0.75)",
-              letterSpacing: 0, marginTop: 10,
+              letterSpacing: "0.3em", textTransform: "uppercase", marginTop: 10,
               textShadow: "0 0 16px rgba(1,148,243,0.6)",
-            }}>{BRAND_COPY.services}</div>
+            }}>Creative Company</div>
           </div>
         </div>
 

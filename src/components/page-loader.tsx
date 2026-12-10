@@ -75,7 +75,7 @@ export function PageLoader({ text = BRAND_COPY.loading }: PageLoaderProps) {
             letterSpacing: 0,
             margin: "2px 0 0",
           }}>
-            {BRAND_COPY.services}
+            Creative Company
           </p>
         </div>
 
