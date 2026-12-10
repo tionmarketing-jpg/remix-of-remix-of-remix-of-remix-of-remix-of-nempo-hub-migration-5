@@ -13,20 +13,7 @@ export type KlienNempo = {
   sembunyi?: boolean;
 };
 
-export const KLIEN_NEMPO: KlienNempo[] = [
-  {
-    slug: "ggs-hair-studio",
-    nama: "GGS Hair Studio",
-    bidang: "Salon & barbershop",
-    ringkas:
-      "Situs web GGS Hair Studio: daftar layanan potong, warna, dan perawatan rambut, galeri gaya, katalog produk, tim stylist, serta info cabang.",
-    lokasi: "Garut, Jawa Barat",
-    sampul: "/ggs-hair-studio/ggs-editorial.jpg",
-    tautan: "/ggs-hair-studio/",
-    pakaiKataSandi: false,
-    sorotan: ["Layanan & harga", "Galeri gaya rambut", "Katalog produk", "Tim stylist"],
-  },
-];
+export const KLIEN_NEMPO: KlienNempo[] = [];
 
 /** Clients shown on /client-access: everything not hidden. */
 export const KLIEN_TAMPIL = KLIEN_NEMPO.filter((k) => !k.sembunyi);

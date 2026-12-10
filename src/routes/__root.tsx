@@ -82,14 +82,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: ({ matches }) => {
-    // The GGS admin is a separate brand; do not leave Nempo favicons as alternates.
-    // Runtime supplies the full matched branch, although root-head generics expose only the root ID.
-    const isGgsAdmin = matches.some((match) => String(match.routeId) === "/ggs-hair-studio_/admin");
-    const faviconLinks = isGgsAdmin ? [
-      { rel: "icon", href: "/ggs-hair-studio/favicon.png?v=ggs-3", type: "image/png" },
-      { rel: "icon", type: "image/png", sizes: "32x32", href: "/ggs-hair-studio/favicon-32.png?v=ggs-3" },
-      { rel: "apple-touch-icon", type: "image/png", sizes: "180x180", href: "/ggs-hair-studio/apple-touch-icon.png?v=ggs-3" },
-    ] : [
+    const faviconLinks = [
       { rel: "icon", href: "/favicon.png?v=3", type: "image/png" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png?v=3" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png?v=3" },

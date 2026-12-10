@@ -13,10 +13,6 @@ describe("fresh deployed content", () => {
     expect(await response.text()).toBe("<h1>Versi terbaru</h1>");
   });
 
-  it("uses the same no-store rule for GGS data responses", () => {
-    expect(NO_STORE_HEADERS["cache-control"]).toBe("no-store");
-    expect(NO_STORE_HEADERS["vercel-cdn-cache-control"]).toBe("no-store");
-  });
 
   it("does not disable caching for scripts, styles, images or other assets", () => {
     const original = new Response("body", {

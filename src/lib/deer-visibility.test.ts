@@ -31,8 +31,4 @@ describe("Nempo deer boundaries", () => {
     expect(tampilkanRusa("/garut-beans")).toBe(false);
     expect(tampilkanRusa("/garut-beans/menu?jenis=kopi")).toBe(false);
   });
-  it("hides deer throughout GGS", () => {
-    expect(tampilkanRusa("/ggs-hair-studio")).toBe(false);
-    expect(tampilkanRusa("/ggs-hair-studio/booking#layanan")).toBe(false);
-  });
 });

@@ -19,7 +19,6 @@ import { Route as DesignCreativeRouteImport } from './routes/design-creative'
 import { Route as DonasiBibitRouteImport } from './routes/donasi-bibit'
 import { Route as EventOrganizerRouteImport } from './routes/event-organizer'
 import { Route as GarutBeansRouteImport } from './routes/garut-beans'
-import { Route as GgsHairStudioRouteImport } from './routes/ggs-hair-studio'
 import { Route as KolaborasiAcaraRouteImport } from './routes/kolaborasi-acara'
 import { Route as KomunitasRouteImport } from './routes/komunitas'
 import { Route as LombaRouteImport } from './routes/lomba'
@@ -43,8 +42,6 @@ import { Route as ApiBackupRouteImport } from './routes/api/backup'
 import { Route as CmsIndexRouteImport } from './routes/cms.index'
 import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
-import { Route as GgsHairStudioSplatRouteImport } from './routes/ggs-hair-studio.$'
-import { Route as GgsHairStudioAdminRouteImport } from './routes/ggs-hair-studio_.admin'
 import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramPasarSeniGarutRouteImport } from './routes/program.pasar-seni-garut'
 import { Route as ProgramTahunBaruBudayaGarutRouteImport } from './routes/program.tahun-baru-budaya-garut'
@@ -67,11 +64,7 @@ import { Route as YearBookGengGrupRouteImport } from './routes/year-book.geng-gr
 import { Route as YearBookKomunitasRouteImport } from './routes/year-book.komunitas'
 import { Route as YearBookOrganisasiRouteImport } from './routes/year-book.organisasi'
 import { Route as YearBookUcapanSpesialRouteImport } from './routes/year-book.ucapan-spesial'
-import { Route as ApiGgsSplatRouteImport } from './routes/api/ggs/$'
-import { Route as ApiGgsCmsRouteImport } from './routes/api/ggs/cms'
 import { Route as ApiPublicGarutBeansUnlockRouteImport } from './routes/api/public/garut-beans-unlock'
-import { Route as ApiPublicGgsBookingRouteImport } from './routes/api/public/ggs-booking'
-import { Route as ApiPublicGgsRecommendationRouteImport } from './routes/api/public/ggs-recommendation'
 import { Route as WeddingInvitationTemaBiruTamanRouteImport } from './routes/wedding-invitation.tema.biru-taman'
 import { Route as WeddingInvitationTemaBiruTamanTanpaFotoRouteImport } from './routes/wedding-invitation.tema.biru-taman-tanpa-foto'
 import { Route as WeddingInvitationTemaHitamMewahRouteImport } from './routes/wedding-invitation.tema.hitam-mewah'
@@ -135,11 +128,6 @@ const EventOrganizerRoute = EventOrganizerRouteImport.update({
 const GarutBeansRoute = GarutBeansRouteImport.update({
   id: '/garut-beans',
   path: '/garut-beans',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GgsHairStudioRoute = GgsHairStudioRouteImport.update({
-  id: '/ggs-hair-studio',
-  path: '/ggs-hair-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KolaborasiAcaraRoute = KolaborasiAcaraRouteImport.update({
@@ -257,16 +245,6 @@ const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => GarutBeansRoute,
 } as any)
-const GgsHairStudioSplatRoute = GgsHairStudioSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => GgsHairStudioRoute,
-} as any)
-const GgsHairStudioAdminRoute = GgsHairStudioAdminRouteImport.update({
-  id: '/ggs-hair-studio_/admin',
-  path: '/ggs-hair-studio/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProgramIndexRoute = ProgramIndexRouteImport.update({
   id: '/program/',
   path: '/program/',
@@ -378,31 +356,10 @@ const YearBookUcapanSpesialRoute = YearBookUcapanSpesialRouteImport.update({
   path: '/year-book/ucapan-spesial',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiGgsSplatRoute = ApiGgsSplatRouteImport.update({
-  id: '/api/ggs/$',
-  path: '/api/ggs/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGgsCmsRoute = ApiGgsCmsRouteImport.update({
-  id: '/api/ggs/cms',
-  path: '/api/ggs/cms',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicGarutBeansUnlockRoute =
   ApiPublicGarutBeansUnlockRouteImport.update({
     id: '/api/public/garut-beans-unlock',
     path: '/api/public/garut-beans-unlock',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicGgsBookingRoute = ApiPublicGgsBookingRouteImport.update({
-  id: '/api/public/ggs-booking',
-  path: '/api/public/ggs-booking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicGgsRecommendationRoute =
-  ApiPublicGgsRecommendationRouteImport.update({
-    id: '/api/public/ggs-recommendation',
-    path: '/api/public/ggs-recommendation',
     getParentRoute: () => rootRouteImport,
   } as any)
 const WeddingInvitationTemaBiruTamanRoute =
@@ -501,7 +458,6 @@ export interface FileRoutesByFullPath {
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
-  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
@@ -523,8 +479,6 @@ export interface FileRoutesByFullPath {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
-  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
-  '/ggs-hair-studio/admin': typeof GgsHairStudioAdminRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
@@ -549,11 +503,7 @@ export interface FileRoutesByFullPath {
   '/cms/': typeof CmsIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
-  '/api/ggs/$': typeof ApiGgsSplatRoute
-  '/api/ggs/cms': typeof ApiGgsCmsRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
-  '/api/public/ggs-booking': typeof ApiPublicGgsBookingRoute
-  '/api/public/ggs-recommendation': typeof ApiPublicGgsRecommendationRoute
   '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
   '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
   '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
@@ -580,7 +530,6 @@ export interface FileRoutesByTo {
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
-  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
@@ -602,8 +551,6 @@ export interface FileRoutesByTo {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
-  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
-  '/ggs-hair-studio/admin': typeof GgsHairStudioAdminRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi/$programId': typeof RaksaBumiProgramIdRoute
@@ -628,11 +575,7 @@ export interface FileRoutesByTo {
   '/cms': typeof CmsIndexRoute
   '/program': typeof ProgramIndexRoute
   '/year-book': typeof YearBookIndexRoute
-  '/api/ggs/$': typeof ApiGgsSplatRoute
-  '/api/ggs/cms': typeof ApiGgsCmsRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
-  '/api/public/ggs-booking': typeof ApiPublicGgsBookingRoute
-  '/api/public/ggs-recommendation': typeof ApiPublicGgsRecommendationRoute
   '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
   '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
   '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
@@ -660,7 +603,6 @@ export interface FileRoutesById {
   '/donasi-bibit': typeof DonasiBibitRoute
   '/event-organizer': typeof EventOrganizerRoute
   '/garut-beans': typeof GarutBeansRouteWithChildren
-  '/ggs-hair-studio': typeof GgsHairStudioRouteWithChildren
   '/kolaborasi-acara': typeof KolaborasiAcaraRoute
   '/komunitas': typeof KomunitasRoute
   '/lomba': typeof LombaRoute
@@ -682,8 +624,6 @@ export interface FileRoutesById {
   '/api/backup': typeof ApiBackupRoute
   '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
-  '/ggs-hair-studio/$': typeof GgsHairStudioSplatRoute
-  '/ggs-hair-studio_/admin': typeof GgsHairStudioAdminRoute
   '/program/pasar-seni-garut': typeof ProgramPasarSeniGarutRoute
   '/program/tahun-baru-budaya-garut': typeof ProgramTahunBaruBudayaGarutRoute
   '/raksa-bumi_/$programId': typeof RaksaBumiProgramIdRoute
@@ -708,11 +648,7 @@ export interface FileRoutesById {
   '/cms/': typeof CmsIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
-  '/api/ggs/$': typeof ApiGgsSplatRoute
-  '/api/ggs/cms': typeof ApiGgsCmsRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
-  '/api/public/ggs-booking': typeof ApiPublicGgsBookingRoute
-  '/api/public/ggs-recommendation': typeof ApiPublicGgsRecommendationRoute
   '/wedding-invitation/tema/biru-taman': typeof WeddingInvitationTemaBiruTamanRoute
   '/wedding-invitation/tema/biru-taman-tanpa-foto': typeof WeddingInvitationTemaBiruTamanTanpaFotoRoute
   '/wedding-invitation/tema/hitam-mewah': typeof WeddingInvitationTemaHitamMewahRoute
@@ -741,7 +677,6 @@ export interface FileRouteTypes {
     | '/donasi-bibit'
     | '/event-organizer'
     | '/garut-beans'
-    | '/ggs-hair-studio'
     | '/kolaborasi-acara'
     | '/komunitas'
     | '/lomba'
@@ -763,8 +698,6 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
-    | '/ggs-hair-studio/$'
-    | '/ggs-hair-studio/admin'
     | '/program/pasar-seni-garut'
     | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi/$programId'
@@ -789,11 +722,7 @@ export interface FileRouteTypes {
     | '/cms/'
     | '/program/'
     | '/year-book/'
-    | '/api/ggs/$'
-    | '/api/ggs/cms'
     | '/api/public/garut-beans-unlock'
-    | '/api/public/ggs-booking'
-    | '/api/public/ggs-recommendation'
     | '/wedding-invitation/tema/biru-taman'
     | '/wedding-invitation/tema/biru-taman-tanpa-foto'
     | '/wedding-invitation/tema/hitam-mewah'
@@ -820,7 +749,6 @@ export interface FileRouteTypes {
     | '/donasi-bibit'
     | '/event-organizer'
     | '/garut-beans'
-    | '/ggs-hair-studio'
     | '/kolaborasi-acara'
     | '/komunitas'
     | '/lomba'
@@ -842,8 +770,6 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
-    | '/ggs-hair-studio/$'
-    | '/ggs-hair-studio/admin'
     | '/program/pasar-seni-garut'
     | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi/$programId'
@@ -868,11 +794,7 @@ export interface FileRouteTypes {
     | '/cms'
     | '/program'
     | '/year-book'
-    | '/api/ggs/$'
-    | '/api/ggs/cms'
     | '/api/public/garut-beans-unlock'
-    | '/api/public/ggs-booking'
-    | '/api/public/ggs-recommendation'
     | '/wedding-invitation/tema/biru-taman'
     | '/wedding-invitation/tema/biru-taman-tanpa-foto'
     | '/wedding-invitation/tema/hitam-mewah'
@@ -899,7 +821,6 @@ export interface FileRouteTypes {
     | '/donasi-bibit'
     | '/event-organizer'
     | '/garut-beans'
-    | '/ggs-hair-studio'
     | '/kolaborasi-acara'
     | '/komunitas'
     | '/lomba'
@@ -921,8 +842,6 @@ export interface FileRouteTypes {
     | '/api/backup'
     | '/cms/$'
     | '/garut-beans/$'
-    | '/ggs-hair-studio/$'
-    | '/ggs-hair-studio_/admin'
     | '/program/pasar-seni-garut'
     | '/program/tahun-baru-budaya-garut'
     | '/raksa-bumi_/$programId'
@@ -947,11 +866,7 @@ export interface FileRouteTypes {
     | '/cms/'
     | '/program/'
     | '/year-book/'
-    | '/api/ggs/$'
-    | '/api/ggs/cms'
     | '/api/public/garut-beans-unlock'
-    | '/api/public/ggs-booking'
-    | '/api/public/ggs-recommendation'
     | '/wedding-invitation/tema/biru-taman'
     | '/wedding-invitation/tema/biru-taman-tanpa-foto'
     | '/wedding-invitation/tema/hitam-mewah'
@@ -979,7 +894,6 @@ export interface RootRouteChildren {
   DonasiBibitRoute: typeof DonasiBibitRoute
   EventOrganizerRoute: typeof EventOrganizerRoute
   GarutBeansRoute: typeof GarutBeansRouteWithChildren
-  GgsHairStudioRoute: typeof GgsHairStudioRouteWithChildren
   KolaborasiAcaraRoute: typeof KolaborasiAcaraRoute
   KomunitasRoute: typeof KomunitasRoute
   LombaRoute: typeof LombaRoute
@@ -1000,7 +914,6 @@ export interface RootRouteChildren {
   ApiSplatRoute: typeof ApiSplatRoute
   ApiBackupRoute: typeof ApiBackupRoute
   CmsSplatRoute: typeof CmsSplatRoute
-  GgsHairStudioAdminRoute: typeof GgsHairStudioAdminRoute
   ProgramPasarSeniGarutRoute: typeof ProgramPasarSeniGarutRoute
   ProgramTahunBaruBudayaGarutRoute: typeof ProgramTahunBaruBudayaGarutRoute
   RaksaBumiProgramIdRoute: typeof RaksaBumiProgramIdRoute
@@ -1024,11 +937,7 @@ export interface RootRouteChildren {
   CmsIndexRoute: typeof CmsIndexRoute
   ProgramIndexRoute: typeof ProgramIndexRoute
   YearBookIndexRoute: typeof YearBookIndexRoute
-  ApiGgsSplatRoute: typeof ApiGgsSplatRoute
-  ApiGgsCmsRoute: typeof ApiGgsCmsRoute
   ApiPublicGarutBeansUnlockRoute: typeof ApiPublicGarutBeansUnlockRoute
-  ApiPublicGgsBookingRoute: typeof ApiPublicGgsBookingRoute
-  ApiPublicGgsRecommendationRoute: typeof ApiPublicGgsRecommendationRoute
   ApiPublicEventPosterSplatRoute: typeof ApiPublicEventPosterSplatRoute
 }
 
@@ -1102,13 +1011,6 @@ declare module '@tanstack/react-router' {
       path: '/garut-beans'
       fullPath: '/garut-beans'
       preLoaderRoute: typeof GarutBeansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ggs-hair-studio': {
-      id: '/ggs-hair-studio'
-      path: '/ggs-hair-studio'
-      fullPath: '/ggs-hair-studio'
-      preLoaderRoute: typeof GgsHairStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kolaborasi-acara': {
@@ -1272,20 +1174,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GarutBeansSplatRouteImport
       parentRoute: typeof GarutBeansRoute
     }
-    '/ggs-hair-studio/$': {
-      id: '/ggs-hair-studio/$'
-      path: '/$'
-      fullPath: '/ggs-hair-studio/$'
-      preLoaderRoute: typeof GgsHairStudioSplatRouteImport
-      parentRoute: typeof GgsHairStudioRoute
-    }
-    '/ggs-hair-studio_/admin': {
-      id: '/ggs-hair-studio_/admin'
-      path: '/ggs-hair-studio/admin'
-      fullPath: '/ggs-hair-studio/admin'
-      preLoaderRoute: typeof GgsHairStudioAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/program/': {
       id: '/program/'
       path: '/program'
@@ -1440,39 +1328,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YearBookUcapanSpesialRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/ggs/$': {
-      id: '/api/ggs/$'
-      path: '/api/ggs/$'
-      fullPath: '/api/ggs/$'
-      preLoaderRoute: typeof ApiGgsSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ggs/cms': {
-      id: '/api/ggs/cms'
-      path: '/api/ggs/cms'
-      fullPath: '/api/ggs/cms'
-      preLoaderRoute: typeof ApiGgsCmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/garut-beans-unlock': {
       id: '/api/public/garut-beans-unlock'
       path: '/api/public/garut-beans-unlock'
       fullPath: '/api/public/garut-beans-unlock'
       preLoaderRoute: typeof ApiPublicGarutBeansUnlockRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/ggs-booking': {
-      id: '/api/public/ggs-booking'
-      path: '/api/public/ggs-booking'
-      fullPath: '/api/public/ggs-booking'
-      preLoaderRoute: typeof ApiPublicGgsBookingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/ggs-recommendation': {
-      id: '/api/public/ggs-recommendation'
-      path: '/api/public/ggs-recommendation'
-      fullPath: '/api/public/ggs-recommendation'
-      preLoaderRoute: typeof ApiPublicGgsRecommendationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wedding-invitation/tema/biru-taman': {
@@ -1588,18 +1448,6 @@ const GarutBeansRouteWithChildren = GarutBeansRoute._addFileChildren(
   GarutBeansRouteChildren,
 )
 
-interface GgsHairStudioRouteChildren {
-  GgsHairStudioSplatRoute: typeof GgsHairStudioSplatRoute
-}
-
-const GgsHairStudioRouteChildren: GgsHairStudioRouteChildren = {
-  GgsHairStudioSplatRoute: GgsHairStudioSplatRoute,
-}
-
-const GgsHairStudioRouteWithChildren = GgsHairStudioRoute._addFileChildren(
-  GgsHairStudioRouteChildren,
-)
-
 interface TourTravelRouteChildren {
   TourTravelKlienRoute: typeof TourTravelKlienRoute
 }
@@ -1665,7 +1513,6 @@ const rootRouteChildren: RootRouteChildren = {
   DonasiBibitRoute: DonasiBibitRoute,
   EventOrganizerRoute: EventOrganizerRoute,
   GarutBeansRoute: GarutBeansRouteWithChildren,
-  GgsHairStudioRoute: GgsHairStudioRouteWithChildren,
   KolaborasiAcaraRoute: KolaborasiAcaraRoute,
   KomunitasRoute: KomunitasRoute,
   LombaRoute: LombaRoute,
@@ -1686,7 +1533,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSplatRoute: ApiSplatRoute,
   ApiBackupRoute: ApiBackupRoute,
   CmsSplatRoute: CmsSplatRoute,
-  GgsHairStudioAdminRoute: GgsHairStudioAdminRoute,
   ProgramPasarSeniGarutRoute: ProgramPasarSeniGarutRoute,
   ProgramTahunBaruBudayaGarutRoute: ProgramTahunBaruBudayaGarutRoute,
   RaksaBumiProgramIdRoute: RaksaBumiProgramIdRoute,
@@ -1710,11 +1556,7 @@ const rootRouteChildren: RootRouteChildren = {
   CmsIndexRoute: CmsIndexRoute,
   ProgramIndexRoute: ProgramIndexRoute,
   YearBookIndexRoute: YearBookIndexRoute,
-  ApiGgsSplatRoute: ApiGgsSplatRoute,
-  ApiGgsCmsRoute: ApiGgsCmsRoute,
   ApiPublicGarutBeansUnlockRoute: ApiPublicGarutBeansUnlockRoute,
-  ApiPublicGgsBookingRoute: ApiPublicGgsBookingRoute,
-  ApiPublicGgsRecommendationRoute: ApiPublicGgsRecommendationRoute,
   ApiPublicEventPosterSplatRoute: ApiPublicEventPosterSplatRoute,
 }
 export const routeTree = rootRouteImport
