@@ -52,6 +52,7 @@ import logoSushiNamiAsset from "@/assets/digital-preview/bukumenu-logo.webp.asse
 const logoSushiNami = logoSushiNamiAsset.url;
 const MENU_BOOK_SAMPLE = { name: "Sushi Nami" };
 import { Button } from "@/components/ui/button";
+import { DigitalPreviewOrder } from "@/components/digital-preview-order";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { digitalOfferOrderUrl } from "@/data/home-digital-offers";
 import { cn } from "@/lib/utils";
@@ -277,11 +278,7 @@ export default function MenuBookPage() {
           </p>
           <p className="mt-1 font-logo text-2xl font-extrabold leading-tight">Mau menu digital seperti ini?</p>
           <p className="mt-1 text-sm">Warna, foto, dan menunya mengikuti usahamu.</p>
-          <Button asChild size="lg" variant="secondary" className="mt-4 w-full rounded-full">
-            <a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, "menu-digital")} target="_blank" rel="noopener noreferrer">
-              Pesan Menu Digital <ArrowRight />
-            </a>
-          </Button>
+          <DigitalPreviewOrder offerId="menu-digital" />
         </div>
 
         <p className="mt-6 px-4 text-center text-xs text-pv-menu-paper">

@@ -42,6 +42,7 @@ const photoRoti = photoRotiAsset.url;
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { digitalOfferOrderUrl } from "@/data/home-digital-offers";
 import { Button } from "@/components/ui/button";
+import { DigitalPreviewOrder } from "@/components/digital-preview-order";
 const LINK_BIO_SAMPLE = { name: "Kopi Karsa", handle: "@kopikarsa", tagline: "Kopi susu, roti bakar, dan tempat nongkrong di Garut." };
 import { InstagramIcon, TikTokIcon } from "@/components/preview-social-icons";
 
@@ -514,11 +515,7 @@ export default function LinkBioSamplePage() {
 
         <div className="mt-5 rounded-3xl bg-pv-ink p-5 text-center text-pv-ink-foreground">
           <p className="text-sm leading-6">Mau link bio selengkap ini untuk usahamu?</p>
-          <a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, "link-bio")} target="_blank" rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-pv-bronze-soft px-5 text-sm font-semibold text-pv-ink"
-          >
-            Pesan Link Bio <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <DigitalPreviewOrder offerId="link-bio" />
         </div>
 
         <p className="mt-6 text-center text-xs text-foreground">
