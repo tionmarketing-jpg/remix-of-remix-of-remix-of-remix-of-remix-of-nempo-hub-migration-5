@@ -136,7 +136,7 @@ const PORTFOLIO_ITEMS = [
     location: "Garut",
     image: "images/hero/dpakar.webp",
     services: "Publikasi · Promosi digital",
-    result: "Cerita tempat dikenalkan sebagai bagian dari pilihan lokal yang bisa ditemukan di Nempo Organizer.",
+    result: "Cerita tempat dikenalkan sebagai bagian dari pilihan lokal yang bisa ditemukan di Nempo Creative Company.",
   },
   {
     title: "Kala Muda",
@@ -205,13 +205,13 @@ interface WebsitePackage { name: string; icon: React.ReactNode; prices: { durati
 const WEBSITE_PACKAGES: WebsitePackage[] = [
   { name: "Dedicated Hero Banner", icon: <LayoutTemplate className="h-4 w-4" />,
     prices: [{ duration: "2 Minggu", price: "Rp2.500.000" }, { duration: "1 Bulan", price: "Rp4.000.000" }],
-    features: ["Direct link detail Nempo Organizer"] },
+    features: ["Direct link detail Nempo Creative Company"] },
   { name: "Campaign Banner", icon: <Megaphone className="h-4 w-4" />,
     prices: [{ duration: "2 Minggu", price: "Rp750.000" }, { duration: "1 Bulan", price: "Rp1.500.000" }],
-    features: ["Direct event detail Nempo Organizer", "Materials campaign from Nempo Organizer"] },
+    features: ["Direct event detail Nempo Creative Company", "Materials campaign from Nempo Creative Company"] },
   { name: "Event Recommendation", icon: <Megaphone className="h-4 w-4" />,
     prices: [{ duration: "2 Minggu", price: "Rp250.000" }, { duration: "1 Bulan", price: "Rp750.000" }],
-    features: ["Direct event detail Nempo Organizer", "Position after hero banner section"] },
+    features: ["Direct event detail Nempo Creative Company", "Position after hero banner section"] },
 ];
 
 interface PackageCard { name: string; icon: React.ReactNode; originalPrice: string; price: string }
@@ -236,12 +236,12 @@ const PACKAGE_TABLE_ROWS: { name: string; values: string[] }[] = [
 
 const SOCIAL_MEDIA_PACKAGES: PricePackage[] = [
   { name: "Instagram Ads",      icon: <Instagram className="h-5 w-5" />, price: "Rp300.000",   accent: "#0194f3", features: ["Request dedicated priority", "CTA link direct to event detail", "Single/multiple content, short video (Reels)"] },
-  { name: "Instagram Feed",     icon: <Instagram className="h-5 w-5" />, price: "Rp1.250.000", accent: "#0194f3", features: ["1 Post", "Material dari Nempo Organizer", "Caption dari event creator", "3 main hashtags + 2 tag"] },
-  { name: "Instagram Story",    icon: <Instagram className="h-5 w-5" />, price: "Rp250.000",   accent: "#0194f3", features: ["1 Post", "CTA link direct to event detail", "Material dari Nempo Organizer"] },
-  { name: "Instagram Reels",    icon: <Instagram className="h-5 w-5" />, price: "Rp650.000",   accent: "#0194f3", features: ["1 Post", "Material dari Nempo Organizer", "3 main hashtags + 5 tag"] },
+  { name: "Instagram Feed",     icon: <Instagram className="h-5 w-5" />, price: "Rp1.250.000", accent: "#0194f3", features: ["1 Post", "Material dari Nempo Creative Company", "Caption dari event creator", "3 main hashtags + 2 tag"] },
+  { name: "Instagram Story",    icon: <Instagram className="h-5 w-5" />, price: "Rp250.000",   accent: "#0194f3", features: ["1 Post", "CTA link direct to event detail", "Material dari Nempo Creative Company"] },
+  { name: "Instagram Reels",    icon: <Instagram className="h-5 w-5" />, price: "Rp650.000",   accent: "#0194f3", features: ["1 Post", "Material dari Nempo Creative Company", "3 main hashtags + 5 tag"] },
   { name: "Instagram Highlight",icon: <Instagram className="h-5 w-5" />, price: "Rp500.000",   accent: "#0194f3", features: ["3 content highlight", "Material dedicated Feed, Story & Reels"] },
-  { name: "TikTok Post (Foto)", icon: <Video className="h-5 w-5" />,      price: "Rp400.000",   accent: "#0194f3", features: ["1 Post", "Material dari Nempo Organizer", "3 main hashtags + 3 tag"] },
-  { name: "TikTok Post (Video)",icon: <Video className="h-5 w-5" />,      price: "Rp500.000",   accent: "#0194f3", features: ["1 Post max. 1 menit", "Material dari Nempo Organizer", "3 main hashtags + 3 tag"] },
+  { name: "TikTok Post (Foto)", icon: <Video className="h-5 w-5" />,      price: "Rp400.000",   accent: "#0194f3", features: ["1 Post", "Material dari Nempo Creative Company", "3 main hashtags + 3 tag"] },
+  { name: "TikTok Post (Video)",icon: <Video className="h-5 w-5" />,      price: "Rp500.000",   accent: "#0194f3", features: ["1 Post max. 1 menit", "Material dari Nempo Creative Company", "3 main hashtags + 3 tag"] },
 ];
 
 const FEATURES = [
@@ -598,8 +598,8 @@ export default function PriceListPage() {
     <Layout>
       <SEO
         title="Kerja Sama"
-        description="Temukan bentuk kerja sama pariwisata, kuliner, hospitality, media, event, produk digital, talent, influencer, dan merchandise bersama Nempo Organizer."
-        keywords="kerja sama Nempo Organizer, partnership Garut, promosi event Garut, merchandise custom, digital product, talent influencer, hospitality, media partner, layanan kolaborasi Nempo"
+        description="Temukan bentuk kerja sama pariwisata, kuliner, hospitality, media, event, produk digital, talent, influencer, dan merchandise bersama Nempo Creative Company."
+        keywords="kerja sama Nempo Creative Company, partnership Garut, promosi event Garut, merchandise custom, digital product, talent influencer, hospitality, media partner, layanan kolaborasi Nempo"
         path="/kerja-sama"
       />
 
@@ -1331,7 +1331,7 @@ export default function PriceListPage() {
                   <div>
                     <p className="font-extrabold text-gray-900 text-sm">Jual Tiket Partner</p>
                     <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                      Platform listing tiket + <span className="font-bold text-[#0194f3]">FREE promosi</span> di Nempo Organizer. Biaya 5% per tiket terjual.
+                      Platform listing tiket + <span className="font-bold text-[#0194f3]">FREE promosi</span> di Nempo Creative Company. Biaya 5% per tiket terjual.
                     </p>
                   </div>
                 </div>
@@ -1344,7 +1344,7 @@ export default function PriceListPage() {
                   <div>
                     <p className="font-extrabold text-gray-900 text-sm">Include Main Power</p>
                     <p className="text-gray-500 text-xs mt-1 leading-relaxed">
-                      Termasuk <span className="font-bold text-[#0194f3]">tim operasional</span> on-site Nempo Organizer. Biaya 10% per tiket terjual.
+                      Termasuk <span className="font-bold text-[#0194f3]">tim operasional</span> on-site Nempo Creative Company. Biaya 10% per tiket terjual.
                     </p>
                   </div>
                 </div>

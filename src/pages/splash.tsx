@@ -140,7 +140,7 @@ export default function SplashScreen({ onDone }: Props) {
           >
             <img
               src={LOGO_SRC}
-              alt="Nempo.id Organizer"
+              alt="Nempo.id Creative Company"
               fetchPriority="high"
               decoding="sync"
               style={{

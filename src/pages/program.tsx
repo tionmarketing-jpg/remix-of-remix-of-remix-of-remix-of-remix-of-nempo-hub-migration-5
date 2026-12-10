@@ -71,8 +71,8 @@ export default function ProgramPage() {
   return (
     <Layout>
       <SEO
-        title="Program Nempo Organizer"
-        description="Program dan proposal kolaborasi Nempo Organizer, mulai dari Pasar Seni Garut 2027. Brand bisa langsung mengajukan kerja sama."
+        title="Program Nempo Creative Company"
+        description="Program dan proposal kolaborasi Nempo Creative Company, mulai dari Pasar Seni Garut 2027. Brand bisa langsung mengajukan kerja sama."
         keywords="program Nempo, Pasar Seni Garut, proposal kolaborasi Nempo, ajukan kerja sama sponsor Garut"
         path="/program"
       />

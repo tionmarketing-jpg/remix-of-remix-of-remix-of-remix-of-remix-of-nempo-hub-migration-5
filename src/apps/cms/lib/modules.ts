@@ -27,7 +27,7 @@ export const modules: Record<string, ModuleSpec> = {
     {key:'catatan',label:'Catatan donor',type:'textarea'})},
   'event-orders':{title:'Pesanan Tiket',description:'Pantau dan proses pesanan tiket acara.',endpoint:'/api/event-orders',readonly:true},
   'ticket-scanner':{title:'Scan Tiket Masuk',description:'Validasi kode tiket pada layanan tiket.',readonly:true},
-  'settings':{title:'Pengaturan',description:'Pengaturan CMS Nempo.id Organizer.',fields:fields({key:'key',label:'Kunci',required:true},{key:'value',label:'Nilai',type:'textarea'})},
+  'settings':{title:'Pengaturan',description:'Pengaturan CMS Nempo.id Creative Company.',fields:fields({key:'key',label:'Kunci',required:true},{key:'value',label:'Nilai',type:'textarea'})},
   'backup':{title:'Backup Data',description:'Ekspor atau pulihkan data layanan CMS.',readonly:true},
 };
 const titles: Record<string,string> = {
@@ -38,7 +38,7 @@ for (const [slug,title] of Object.entries(titles)) modules[slug] = { title, desc
 import { supportedSlugs } from '@/apps/cms/lib/api';
 import { siteMenus } from '@/apps/cms/lib/site-menus';
 const allNavGroups = [
-  {label:'NEMPO ORGANIZER',items:[['Dashboard','/'],['Acara Nempo','/acara'],['Banner Beranda','/banners'],['Banner Promo','/promo-banners'],['Mitra Kami','/partners'],['Event Bertiket','/events'],['Pesanan Tiket','/event-orders'],['Scan Tiket','/ticket-scanner'],['Berita & Artikel','/berita'],['Talent Studio','/talent'],['Karya Talent','/talent-portfolio'],['Banner Talent','/talent-banner'],['Isi Halaman Situs','/isi-halaman'],['Kerja Sama','/partnership'],['Pendaftar Lomba','/lomba'],['Donasi Bibit','/donasi-bibit']]},
+  {label:'NEMPO CREATIVE COMPANY',items:[['Dashboard','/'],['Acara Nempo','/acara'],['Banner Beranda','/banners'],['Banner Promo','/promo-banners'],['Mitra Kami','/partners'],['Event Bertiket','/events'],['Pesanan Tiket','/event-orders'],['Scan Tiket','/ticket-scanner'],['Berita & Artikel','/berita'],['Talent Studio','/talent'],['Karya Talent','/talent-portfolio'],['Banner Talent','/talent-banner'],['Isi Halaman Situs','/isi-halaman'],['Kerja Sama','/partnership'],['Pendaftar Lomba','/lomba'],['Donasi Bibit','/donasi-bibit']]},
   {label:'LAYANAN',items:[['Daftar Harga','/price-list'],['Layanan Digital','/digital-services']]},
   {label:'SISTEM',items:[['Notifikasi','/notifications'],['Backup Data','/backup'],['Pengaturan','/settings']]},
 ];

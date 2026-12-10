@@ -33,7 +33,7 @@ export function CityUnavailable({
       </p>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">
         {category} untuk {selectedCity} sedang kami siapkan. Pilihan lokasi ini akan
-        segera hadir di Nempo Organizer.
+        segera hadir di Nempo Creative Company.
       </p>
       <button
         type="button"

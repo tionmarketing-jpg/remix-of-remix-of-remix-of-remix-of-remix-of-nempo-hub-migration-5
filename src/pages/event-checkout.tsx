@@ -804,7 +804,7 @@ export default function EventCheckout() {
                             <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "linear-gradient(135deg,#dc2626,#7f1d1d)" }}>
                               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9a1 1 0 0 1 0-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a1 1 0 0 1 0 2v2a1 1 0 0 1 0 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a1 1 0 0 1 0-2V9z"/></svg>
                             </div>
-                            <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "#fbbf24" }}>Nempo Organizer</span>
+                            <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: "#fbbf24" }}>Nempo Creative Company</span>
                           </div>
                           <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "rgba(220,38,38,0.2)", color: "#fca5a5", border: "1px solid rgba(220,38,38,0.35)" }}>E-Tiket Resmi</span>
                         </div>
@@ -886,7 +886,7 @@ export default function EventCheckout() {
 
                       {/* Footer stripe biru */}
                       <div className="px-5 py-2.5 flex items-center justify-between" style={{ background: "rgba(29,78,216,0.25)", borderTop: "1px solid rgba(29,78,216,0.3)" }}>
-                        <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "#93c5fd" }}>Nempo Organizer</span>
+                        <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "#93c5fd" }}>Nempo Creative Company</span>
                         <div className="flex gap-1">
                           {[...Array(5)].map((_, i) => <div key={i} className="w-1.5 h-1.5 rounded-full" style={{ background: i < 3 ? "#dc2626" : "#1d4ed8" }} />)}
                         </div>

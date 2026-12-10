@@ -8,7 +8,7 @@ const SECTIONS = [
     icon: FileText,
     title: "Ketentuan Penggunaan",
     color: "text-[#0194f3] bg-blue-50",
-    content: `Dengan menggunakan aplikasi Nempo Organizer, Anda menyetujui untuk mematuhi ketentuan ini. Situs ini memperkenalkan layanan Nempo Organizer — event, wedding, undangan digital, desain, sosmed, talent, dan produk custom — serta agenda event yang kami selenggarakan.`,
+    content: `Dengan menggunakan aplikasi Nempo Creative Company, Anda menyetujui untuk mematuhi ketentuan ini. Situs ini memperkenalkan layanan Nempo Creative Company — event, wedding, undangan digital, desain, sosmed, talent, dan produk custom — serta agenda event yang kami selenggarakan.`,
   },
   {
     icon: ShieldCheck,
@@ -20,20 +20,20 @@ const SECTIONS = [
     icon: Scale,
     title: "Hak & Kewajiban",
     color: "text-violet-500 bg-violet-50",
-    content: `Pengguna bertanggung jawab atas kebenaran data yang diberikan. Pesan dan konten yang dikirim lewat formulir tidak boleh mengandung unsur SARA, kebencian, atau melanggar hukum. Nempo Organizer berhak menghapus konten yang melanggar ketentuan.`,
+    content: `Pengguna bertanggung jawab atas kebenaran data yang diberikan. Pesan dan konten yang dikirim lewat formulir tidak boleh mengandung unsur SARA, kebencian, atau melanggar hukum. Nempo Creative Company berhak menghapus konten yang melanggar ketentuan.`,
   },
   {
     icon: AlertTriangle,
     title: "Batasan Tanggung Jawab",
     color: "text-orange-500 bg-orange-50",
-    content: `Informasi yang tersedia merupakan upaya terbaik kami namun tidak menjamin akurasi penuh. Harga paket, jadwal, dan ketersediaan layanan atau event dapat berubah. Nempo Organizer tidak bertanggung jawab atas kerugian akibat informasi yang tidak akurat.`,
+    content: `Informasi yang tersedia merupakan upaya terbaik kami namun tidak menjamin akurasi penuh. Harga paket, jadwal, dan ketersediaan layanan atau event dapat berubah. Nempo Creative Company tidak bertanggung jawab atas kerugian akibat informasi yang tidak akurat.`,
   },
 ];
 
 export default function TosPage() {
   return (
     <Layout>
-      <SEO title="Syarat & Ketentuan" description="Baca syarat dan ketentuan penggunaan layanan Nempo Organizer." path="/syarat-ketentuan" />
+      <SEO title="Syarat & Ketentuan" description="Baca syarat dan ketentuan penggunaan layanan Nempo Creative Company." path="/syarat-ketentuan" />
       <div className="min-h-screen bg-gray-50">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">

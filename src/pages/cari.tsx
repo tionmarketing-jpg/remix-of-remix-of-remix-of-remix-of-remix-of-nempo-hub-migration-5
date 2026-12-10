@@ -129,7 +129,7 @@ export default function CariPage() {
 
   return (
     <Layout>
-      <SEO title="Cari di Nempo Organizer" description="Cari layanan dan event Nempo Organizer di Garut dalam satu tempat." path="/cari" />
+      <SEO title="Cari di Nempo Creative Company" description="Cari layanan dan event Nempo Creative Company di Garut dalam satu tempat." path="/cari" />
       <div className="min-h-screen bg-gray-50">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3">
@@ -213,7 +213,7 @@ export default function CariPage() {
                 <Search className="h-9 w-9" style={{ color: "#0194f3" }} />
               </div>
               <p className="font-bold text-gray-700 text-base">Cari apa hari ini?</p>
-              <p className="text-sm text-gray-400 mt-1 max-w-xs">Ketik nama layanan atau event Nempo Organizer</p>
+              <p className="text-sm text-gray-400 mt-1 max-w-xs">Ketik nama layanan atau event Nempo Creative Company</p>
 
               {/* Quick suggestion tags */}
               <div className="flex flex-wrap gap-2 justify-center mt-6">

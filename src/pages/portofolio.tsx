@@ -23,8 +23,8 @@ export default function PortofolioPage() {
   return (
     <Layout>
       <SEO
-        title="Portofolio Nempo Organizer"
-        description="Kumpulan portofolio Nempo Organizer: event yang pernah digelar, konten sosmed, undangan digital, dan layanan kreatif lainnya."
+        title="Portofolio Nempo Creative Company"
+        description="Kumpulan portofolio Nempo Creative Company: event yang pernah digelar, konten sosmed, undangan digital, dan layanan kreatif lainnya."
         keywords="portofolio Nempo, portofolio event organizer, portofolio sosmed, undangan digital Nempo"
         path="/portofolio"
       />
@@ -36,7 +36,7 @@ export default function PortofolioPage() {
           <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-[11px] font-black uppercase tracking-[0.22em] text-white/55">
-              Nempo Organizer
+              Nempo Creative Company
             </p>
             <h1 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
               Semua portofolio, satu halaman.

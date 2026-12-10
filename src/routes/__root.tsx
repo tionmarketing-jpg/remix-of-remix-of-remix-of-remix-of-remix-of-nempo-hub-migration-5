@@ -24,7 +24,7 @@ function NotFoundComponent() {
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Halaman tidak ditemukan</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Halaman ini tidak ada di Nempo Organizer. Mungkin link-nya salah atau halamannya sudah dipindahkan.
+          Halaman ini tidak ada di Nempo Creative Company. Mungkin link-nya salah atau halamannya sudah dipindahkan.
         </p>
         <div className="mt-6">
           <Link
@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "Nempo.id — Organizer Acara, Wedding & Layanan Kreatif" },
+        { title: "Nempo.id — Creative Company: Acara, Wedding & Layanan Kreatif" },
         {
           name: "description",
           content:

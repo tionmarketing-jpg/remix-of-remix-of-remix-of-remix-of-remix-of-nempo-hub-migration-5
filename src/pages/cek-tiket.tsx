@@ -203,7 +203,7 @@ export default function CekTiketPage() {
 
   return (
     <Layout>
-      <SEO title="Cek Tiket" description="Cek status pesanan tiket event kamu di Nempo Organizer." path="/cek-tiket" />
+      <SEO title="Cek Tiket" description="Cek status pesanan tiket event kamu di Nempo Creative Company." path="/cek-tiket" />
       <div className="max-w-2xl mx-auto px-4 py-8 pb-32">
 
         <div className="mb-6">

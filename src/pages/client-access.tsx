@@ -178,7 +178,7 @@ export default function ClientAccessPage() {
       <main className="min-h-screen bg-slate-50/60 pb-24 text-[#17233a]">
         <section className="text-white" style={{ background: "linear-gradient(145deg, #831843 0%, #DB2777 100%)" }}>
           <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
-            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-white/60">Nempo Organizer</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-white/60">Nempo Creative Company</p>
             <h1 className="mt-2 text-3xl font-black leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">Client Access</h1>
             <p className="mt-3 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
               Web yang kami bangun untuk klien. Pilih web klienmu.

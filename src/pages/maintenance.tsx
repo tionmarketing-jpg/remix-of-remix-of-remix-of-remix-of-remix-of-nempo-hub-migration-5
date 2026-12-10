@@ -64,7 +64,7 @@ export default function MaintenancePage() {
           }}>
             <img
               src="/Assets/Logo/nempo-new.webp"
-              alt="Nempo Organizer"
+              alt="Nempo Creative Company"
               style={{ width: 30, height: 30, objectFit: "contain", background: "white", borderRadius: 8, padding: 2 }}
               onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
@@ -101,7 +101,7 @@ export default function MaintenancePage() {
 
         {/* Subtitle */}
         <p style={{ fontSize: 14, color: "rgba(255,255,255,0.8)", margin: "0 0 28px", lineHeight: 1.65 }}>
-          Website Nempo Organizer sedang kami perbarui untuk memberikan pengalaman terbaik buat kamu.
+          Website Nempo Creative Company sedang kami perbarui untuk memberikan pengalaman terbaik buat kamu.
           Kami akan segera kembali — terima kasih atas kesabaranmu! 🙏
         </p>
 
@@ -174,7 +174,7 @@ export default function MaintenancePage() {
 
       {/* Footer note */}
       <p style={{ marginTop: 24, fontSize: 11, color: "rgba(255,255,255,0.5)", textAlign: "center" }}>
-        © 2025 Nempo Organizer · Jelajahi pesona Jawa Barat, Temukan Ceritamu
+        © 2025 Nempo Creative Company · Jelajahi pesona Jawa Barat, Temukan Ceritamu
       </p>
     </div>
   );

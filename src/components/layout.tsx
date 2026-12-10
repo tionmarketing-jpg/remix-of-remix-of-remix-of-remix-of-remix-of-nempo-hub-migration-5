@@ -498,7 +498,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
                   marginTop: 1,
                   whiteSpace: "nowrap",
                 }}>
-                  ORGANIZER
+                  CREATIVE COMPANY
                 </span>
               </div>
             </Link>
@@ -736,7 +736,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
                     Nempo.id
                   </span>
                   <span className="font-bold text-[9.5px] tracking-[0.22em] uppercase" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", color: "rgba(255,255,255,0.7)" }}>
-                    ORGANIZER
+                    CREATIVE COMPANY
                   </span>
                 </div>
               </div>
@@ -806,7 +806,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
           <div
             className="border-t border-white/20 pt-5 text-center"
           >
-            <span className="text-white/50 text-xs">&copy; 2025 Nempo Organizer. Hak Cipta Dilindungi.</span>
+            <span className="text-white/50 text-xs">&copy; 2025 Nempo Creative Company. Hak Cipta Dilindungi.</span>
           </div>
         </div>
       </footer>}

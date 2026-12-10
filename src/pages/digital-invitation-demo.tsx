@@ -210,7 +210,7 @@ function DigitalInvitationWorkspace() {
   return (
     <Layout>
       <SEO
-        title="Invitation Digital Alya & Reza — Nempo Organizer"
+        title="Invitation Digital Alya & Reza — Nempo Creative Company"
         description="Live preview invitation digital Nempo dengan RSVP, detail acara, galeri, dan ucapan tamu."
         keywords="invitation digital, undangan online, RSVP online, undangan pernikahan Garut"
         path="/digital-services/invitation"

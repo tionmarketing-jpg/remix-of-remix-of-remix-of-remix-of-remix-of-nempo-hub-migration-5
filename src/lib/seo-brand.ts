@@ -2,7 +2,7 @@
 export const SEO_BRAND = "Nempo.id";
 
 export function seoBrandCopy(value: string): string {
-  return value.replace(/\bNempo(?:\s+(?:Garut|Organizer)(?:\s+Garut)?)?(?!\w|\.id\b|\s+\d)/gi, SEO_BRAND);
+  return value.replace(/\bNempo(?:\s+(?:Garut|Organizer|Creative\s+Company)(?:\s+Garut)?)?(?!\w|\.id\b|\s+\d)/gi, SEO_BRAND);
 }
 
 export function seoBrandTitle(value: string): string {

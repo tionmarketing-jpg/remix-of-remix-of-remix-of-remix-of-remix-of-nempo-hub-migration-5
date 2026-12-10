@@ -7,7 +7,7 @@ const empty = () =>
 describe("backup", () => {
   it("covers all 38 content tables including team workspace records", () => {
     expect(BACKUP_TABLES).toHaveLength(38);
-    expect(new Set(BACKUP_TABLES).size).toBe(39);
+    expect(new Set(BACKUP_TABLES).size).toBe(38);
     expect(BACKUP_TABLES).toContain("team_worksheet_settings");
     expect(BACKUP_TABLES).toContain("team_client_packages");
     expect(BACKUP_TABLES).toContain("team_base_prices");

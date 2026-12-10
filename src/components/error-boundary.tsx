@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, info: { componentStack: string }) {
     // A page file that failed to download (site was just updated / flaky signal) is fixed by reloading.
     if (isChunkLoadError(error) && reloadOnceForStaleChunks()) return;
-    console.error("[Nempo Organizer] Unhandled error:", error, info);
+    console.error("[Nempo Creative Company] Unhandled error:", error, info);
   }
 
   handleRetry = () => {
@@ -204,7 +204,7 @@ export class ErrorBoundary extends Component<Props, State> {
           }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
               <HeartHandshake style={{ width: 13, height: 13 }} />
-              Nempo Organizer · Tim kami siap membantu 24/7
+              Nempo Creative Company · Tim kami siap membantu 24/7
             </span>
           </p>
         </div>

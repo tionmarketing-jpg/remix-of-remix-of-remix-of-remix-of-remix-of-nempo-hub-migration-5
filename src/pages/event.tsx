@@ -720,7 +720,7 @@ export default function EventPage() {
                           <div className="bg-amber-50 border border-amber-100 rounded-xl px-3 py-2.5 flex items-start gap-2">
                             <Clock className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                             <p className="text-amber-700 text-[11px] leading-relaxed">
-                              Tim Nempo Organizer sedang memeriksa bukti pembayaranmu. Tiket akan dikirim ke WhatsApp/email setelah dikonfirmasi.
+                              Tim Nempo Creative Company sedang memeriksa bukti pembayaranmu. Tiket akan dikirim ke WhatsApp/email setelah dikonfirmasi.
                             </p>
                           </div>
                         )}
@@ -739,7 +739,7 @@ export default function EventPage() {
                             <p className="text-red-700 text-[11px] leading-relaxed">
                               Pesananmu tidak dapat dikonfirmasi.{" "}
                               <a href={NEMPO_CONSULT_URL} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-                                Hubungi admin Nempo Organizer via DM Instagram
+                                Hubungi admin Nempo Creative Company via DM Instagram
                               </a>{" "}
                               untuk info lebih lanjut.
                             </p>
@@ -764,7 +764,7 @@ export default function EventPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-extrabold text-white text-sm">Ingin Mengadakan Event?</p>
-                    <p className="text-white/45 text-xs mt-0.5 leading-relaxed">Kami siap bantu wujudkan acara impianmu bersama Nempo Organizer.</p>
+                    <p className="text-white/45 text-xs mt-0.5 leading-relaxed">Kami siap bantu wujudkan acara impianmu bersama Nempo Creative Company.</p>
                   </div>
                   <Link href="/price-list" className="shrink-0">
                     <button className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-extrabold text-xs text-amber-900 transition-all hover:brightness-95 active:scale-95"

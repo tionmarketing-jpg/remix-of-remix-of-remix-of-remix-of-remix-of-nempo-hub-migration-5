@@ -81,7 +81,7 @@ export default function NotFound() {
           <p style={{
             fontSize: 14, color: "#6b7280", lineHeight: 1.7, marginBottom: 24,
           }}>
-             Sepertinya halaman ini tidak ada di Nempo Organizer. Mungkin link-nya salah,
+             Sepertinya halaman ini tidak ada di Nempo Creative Company. Mungkin link-nya salah,
              atau halamannya sudah dipindahkan. Kamu bisa kembali ke beranda atau melihat layanan kami.
           </p>
 
@@ -143,7 +143,7 @@ export default function NotFound() {
         <p style={{
           fontSize: 11, color: "#9ca3af", marginTop: 20, lineHeight: 1.6,
         }}>
-          Nempo Organizer · Wedding, event & layanan kreatif
+          Nempo Creative Company · Wedding, event & layanan kreatif
         </p>
       </div>
     </div>

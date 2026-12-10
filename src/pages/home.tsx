@@ -69,7 +69,7 @@ const HOME_PROMO_CARDS = [
     amount: "50",
     amountLabel: "DISKON",
     title: "Layanan Pertama",
-    description: "Berlaku untuk semua layanan Nempo Organizer.",
+    description: "Berlaku untuk semua layanan Nempo Creative Company.",
     ctaLabel: "Tanya Promo",
   },
 ] as const;
@@ -655,10 +655,10 @@ export default function Home() {
                 }
               : {
                   eyebrow: "Cerita pilihan Nempo",
-                  title: (slide as HeroBanner).title || "Layanan Nempo Organizer",
+                  title: (slide as HeroBanner).title || "Layanan Nempo Creative Company",
                   description: (slide as HeroBanner).description || "",
                   cta: (slide as HeroBanner).btn_text || "Lihat selengkapnya",
-                  place: (slide as HeroBanner).category || (slide as HeroBanner).subtitle || "Layanan Nempo Organizer",
+                  place: (slide as HeroBanner).category || (slide as HeroBanner).subtitle || "Layanan Nempo Creative Company",
                   href: (slide as HeroBanner).link,
                 };
             const smoothTransition = "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.55s ease";

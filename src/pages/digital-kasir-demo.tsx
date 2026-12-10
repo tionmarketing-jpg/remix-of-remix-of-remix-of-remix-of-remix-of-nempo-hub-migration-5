@@ -377,7 +377,7 @@ function DigitalKasirWorkspace() {
 
   return (
     <Layout minimalChrome hideBottomNav>
-      <SEO title="Nempo Kasir F&B — Nempo Organizer" description="Live preview POS kasir F&B Nempo untuk order, meja, pembayaran, dan laporan penjualan." keywords="kasir F&B, POS cafe, point of sale, aplikasi kasir restoran" path="/digital-services/kasir" />
+      <SEO title="Nempo Kasir F&B — Nempo Creative Company" description="Live preview POS kasir F&B Nempo untuk order, meja, pembayaran, dan laporan penjualan." keywords="kasir F&B, POS cafe, point of sale, aplikasi kasir restoran" path="/digital-services/kasir" />
       <main className="nempo-demo-green nempo-pos min-h-screen bg-[#f5f0e9] text-[#2f2925]">
         <div className="pos-shell mx-auto max-w-[1480px] px-2.5 pb-32 pt-2 sm:px-5 sm:pb-28 sm:pt-3 lg:px-7">
           <header className="pos-topbar flex flex-wrap items-center justify-between gap-2 border-b border-[#e5dbd0] bg-[#fbfaf7] px-2 py-2.5 sm:gap-3 sm:px-3 sm:py-3">

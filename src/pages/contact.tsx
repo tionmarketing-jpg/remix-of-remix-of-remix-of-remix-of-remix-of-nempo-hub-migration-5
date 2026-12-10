@@ -40,9 +40,9 @@ export default function ContactPage() {
   return (
     <Layout>
       <SEO
-        title="Contact — Nempo Organizer"
-        description="Hubungi Nempo Organizer lewat WhatsApp, Instagram, atau TikTok untuk konsultasi acara, konten, dan layanan kreatif."
-        keywords="kontak Nempo, WhatsApp Nempo Organizer, Instagram nempo.id, konsultasi event Jawa Barat"
+        title="Contact — Nempo Creative Company"
+        description="Hubungi Nempo Creative Company lewat WhatsApp, Instagram, atau TikTok untuk konsultasi acara, konten, dan layanan kreatif."
+        keywords="kontak Nempo, WhatsApp Nempo Creative Company, Instagram nempo.id, konsultasi event Jawa Barat"
         path="/contact"
       />
 
@@ -53,7 +53,7 @@ export default function ContactPage() {
           <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
           <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-[11px] font-black uppercase tracking-[0.22em] text-white/55">
-              Nempo Organizer
+              Nempo Creative Company
             </p>
             <h1 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
               Contact

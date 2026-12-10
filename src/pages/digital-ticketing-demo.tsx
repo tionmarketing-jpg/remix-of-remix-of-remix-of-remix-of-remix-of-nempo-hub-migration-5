@@ -251,7 +251,7 @@ function DigitalTicketingWorkspace() {
   return (
     <Layout>
       <SEO
-        title="Nempo Ticketing — Nempo Organizer"
+        title="Nempo Ticketing — Nempo Creative Company"
         description="Kelola event, tiket, penjualan, dan check-in dengan Nempo Ticketing."
         keywords="demo platform ticketing, ticketing event, check-in QR, dashboard event"
         path="/digital-services/ticketing"

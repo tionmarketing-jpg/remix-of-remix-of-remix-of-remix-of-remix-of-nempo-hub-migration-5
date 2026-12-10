@@ -11,12 +11,12 @@ export type SosmedItem = {
 
 export const SOSMED_ITEMS: SosmedItem[] = [
   { id: "ig-ads", name: "Instagram Ads", platform: "Instagram", price: 300_000, unit: "/minggu", features: ["Prioritas tayang khusus", "Tombol CTA langsung ke detail event", "Konten tunggal/multiple atau video pendek (Reels)"] },
-  { id: "ig-feed", name: "Instagram Feed", platform: "Instagram", price: 1_250_000, unit: "/post", features: ["1 post di feed", "Materi dari Nempo Organizer", "Caption dari event creator", "3 hashtag utama + 2 tag"] },
-  { id: "ig-story", name: "Instagram Story", platform: "Instagram", price: 250_000, unit: "/post", features: ["1 post story", "Link CTA langsung ke detail event", "Materi dari Nempo Organizer"] },
-  { id: "ig-reels", name: "Instagram Reels", platform: "Instagram", price: 650_000, unit: "/post", features: ["1 video Reels", "Materi dari Nempo Organizer", "3 hashtag utama + 5 tag"] },
+  { id: "ig-feed", name: "Instagram Feed", platform: "Instagram", price: 1_250_000, unit: "/post", features: ["1 post di feed", "Materi dari Nempo Creative Company", "Caption dari event creator", "3 hashtag utama + 2 tag"] },
+  { id: "ig-story", name: "Instagram Story", platform: "Instagram", price: 250_000, unit: "/post", features: ["1 post story", "Link CTA langsung ke detail event", "Materi dari Nempo Creative Company"] },
+  { id: "ig-reels", name: "Instagram Reels", platform: "Instagram", price: 650_000, unit: "/post", features: ["1 video Reels", "Materi dari Nempo Creative Company", "3 hashtag utama + 5 tag"] },
   { id: "ig-highlight", name: "Instagram Highlight", platform: "Instagram", price: 500_000, unit: "/paket", features: ["3 konten highlight", "Materi khusus dari Feed, Story & Reels"] },
-  { id: "tt-photo", name: "TikTok Post (Foto)", platform: "TikTok", price: 400_000, unit: "/post", features: ["1 post foto", "Materi dari Nempo Organizer", "3 hashtag utama + 3 tag"] },
-  { id: "tt-video", name: "TikTok Post (Video)", platform: "TikTok", price: 500_000, unit: "/post", features: ["1 video maks. 1 menit", "Materi dari Nempo Organizer", "3 hashtag utama + 3 tag"] },
+  { id: "tt-photo", name: "TikTok Post (Foto)", platform: "TikTok", price: 400_000, unit: "/post", features: ["1 post foto", "Materi dari Nempo Creative Company", "3 hashtag utama + 3 tag"] },
+  { id: "tt-video", name: "TikTok Post (Video)", platform: "TikTok", price: 500_000, unit: "/post", features: ["1 video maks. 1 menit", "Materi dari Nempo Creative Company", "3 hashtag utama + 3 tag"] },
 ];
 
 export type SosmedBundle = {

@@ -51,7 +51,7 @@ export function NempoHomeCtaBanner() {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[9px] font-black uppercase tracking-[0.18em] text-cyan-100 sm:text-[10px]">
-                Nempo Organizer
+                Nempo Creative Company
               </p>
               <span className="shrink-0 text-[9px] font-bold tabular-nums tracking-wider text-white/55" aria-hidden="true">
                 0{headlineIndex + 1} <span className="text-white/35">/ 03</span>

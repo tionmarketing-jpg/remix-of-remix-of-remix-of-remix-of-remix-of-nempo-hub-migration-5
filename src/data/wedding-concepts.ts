@@ -47,7 +47,7 @@ export type WeddingMood = {
 
 export function weddingMoodConsultUrl(mood: WeddingMood): string {
   const text = [
-    "Halo Nempo.id Organizer! Saya mau konsultasi konsep pernikahan:",
+    "Halo Nempo.id Creative Company! Saya mau konsultasi konsep pernikahan:",
     `• Tone warna: ${mood.tone.name}`,
     "Boleh dibantu pengecekan ketersediaan, estimasi, serta usulan pelaminan, busana, dan makeup?",
   ].join("\n");

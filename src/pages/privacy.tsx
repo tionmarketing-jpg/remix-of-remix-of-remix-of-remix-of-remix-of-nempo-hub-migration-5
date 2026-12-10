@@ -33,7 +33,7 @@ const SECTIONS = [
     title: "Keamanan Data",
     content: [
       "**HTTPS**: Seluruh komunikasi antara browser dan server menggunakan HTTPS/TLS.",
-      "**Akses Terbatas**: Data formulir hanya dapat dibuka oleh tim Nempo Organizer yang berwenang.",
+      "**Akses Terbatas**: Data formulir hanya dapat dibuka oleh tim Nempo Creative Company yang berwenang.",
     ],
   },
   {
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
 
   return (
     <Layout>
-      <SEO title="Kebijakan Privasi" description="Pelajari bagaimana Nempo Organizer mengumpulkan, menggunakan, dan melindungi data pribadi Anda." path="/privasi" />
+      <SEO title="Kebijakan Privasi" description="Pelajari bagaimana Nempo Creative Company mengumpulkan, menggunakan, dan melindungi data pribadi Anda." path="/privasi" />
       <div className="min-h-screen bg-gray-50 pb-24">
         {/* Header */}
         <div
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
           {/* Intro */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-4">
             <p className="text-sm text-gray-600 leading-relaxed">
-              Nempo Organizer berkomitmen melindungi privasi dan data pribadi Anda. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda.
+              Nempo Creative Company berkomitmen melindungi privasi dan data pribadi Anda. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda.
             </p>
             <div className="flex items-center gap-2 mt-3 bg-blue-50 rounded-xl px-3 py-2">
               <Mail className="w-4 h-4 text-[#0194f3] shrink-0" strokeWidth={2} />

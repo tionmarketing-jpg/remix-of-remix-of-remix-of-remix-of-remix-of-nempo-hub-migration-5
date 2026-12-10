@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useRef, useState, useEffect } from "react";
 
-export const JINGLE_TRACK = { title: "Cerita Bareng Nempo", artist: "Nempo Organizer", src: "/audio/jingle-nempo.mp3" };
+export const JINGLE_TRACK = { title: "Cerita Bareng Nempo", artist: "Nempo Creative Company", src: "/audio/jingle-nempo.mp3" };
 
 type JingleContextType = {
   isPlaying: boolean;

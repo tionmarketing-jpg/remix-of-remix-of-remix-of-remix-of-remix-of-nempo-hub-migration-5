@@ -2,7 +2,7 @@ export type ChatMsg = { from: "bot" | "user"; text: string; chips?: string[]; wa
 
 export const GREET_MSG: ChatMsg = {
   from: "bot",
-  text: "Halo, aku Buddy! Mau menyiapkan acara atau mengembangkan usahamu? Aku bisa bantu mengenalkan layanan Nempo Organizer. Pilih layanan di bawah atau ceritakan kebutuhanmu.",
+  text: "Halo, aku Buddy! Mau menyiapkan acara atau mengembangkan usahamu? Aku bisa bantu mengenalkan layanan Nempo Creative Company. Pilih layanan di bawah atau ceritakan kebutuhanmu.",
   chips: ["Event Organizer", "Wedding Organizer", "Wedding Invitation", "Sosmed Management", "Web Development", "Design Creative", "Talent Management", "Business System"],
 };
 
@@ -33,5 +33,5 @@ export function botReply(input: string): ChatMsg {
   if (/admin|hubungi|bantuan|booking|pesan|konsultasi|kerja sama|mitra|refund|batal|akun|login/i.test(input)) {
     return { from: "bot", text: "Hubungi Admin Nempo melalui DM Instagram. Untuk konsultasi atau pemesanan, sampaikan layanan yang dipilih dan kebutuhanmu. Ketentuan pembayaran, perubahan, dan pembatalan perlu dikonfirmasi langsung dengan admin.", wa: true };
   }
-  return { from: "bot", text: "Nempo Organizer melayani acara, pernikahan, undangan digital, sosmed, website, desain, talent, dan sistem bisnis. Kamu ingin membahas layanan yang mana?", chips: GREET_MSG.chips };
+  return { from: "bot", text: "Nempo Creative Company melayani acara, pernikahan, undangan digital, sosmed, website, desain, talent, dan sistem bisnis. Kamu ingin membahas layanan yang mana?", chips: GREET_MSG.chips };
 }

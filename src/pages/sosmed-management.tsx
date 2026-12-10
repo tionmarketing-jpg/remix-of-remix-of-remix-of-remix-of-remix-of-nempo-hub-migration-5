@@ -13,7 +13,7 @@ import { Reveal, SectionHead, ServiceHero, ServiceMarquee, StickerIcon, Squiggle
 
 const services = [
   { icon: Lightbulb, title: "Strategi Konten", color: "#EC4899", desc: "Ide konten, pilar, dan kalender posting yang pas dengan target audiens." },
-  { icon: ImageIcon, title: "Desain & Video", color: "#8B5CF6", desc: "Materi feed, story, dan reels dibuat langsung oleh tim Nempo Organizer." },
+  { icon: ImageIcon, title: "Desain & Video", color: "#8B5CF6", desc: "Materi feed, story, dan reels dibuat langsung oleh tim Nempo Creative Company." },
   { icon: PenLine, title: "Caption & Hashtag", color: "#F59E0B", desc: "Hashtag utama dan tag akun yang relevan biar konten gampang ditemukan." },
   { icon: CalendarClock, title: "Jadwal & Publikasi", color: "#F43F5E", desc: "Konten diposting rutin sesuai jadwal — kamu tinggal pantau." },
   { icon: Megaphone, title: "Iklan Instagram", color: "#F97316", desc: "Iklan berbayar dengan tombol CTA langsung ke halaman event kamu." },
@@ -28,7 +28,7 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Materi kontennya dari siapa?", a: "Materi dibuat oleh tim Nempo Organizer. Untuk Instagram Feed, caption disiapkan oleh event creator supaya pesannya sesuai." },
+  { q: "Materi kontennya dari siapa?", a: "Materi dibuat oleh tim Nempo Creative Company. Untuk Instagram Feed, caption disiapkan oleh event creator supaya pesannya sesuai." },
   { q: "Iklan Instagram dihitung bagaimana?", a: "Instagram Ads dihitung per minggu (Rp300.000/minggu) dengan tombol CTA langsung ke detail event." },
   { q: "Mau sekalian tampil di website Nempo?", a: "Pilih All Promotion: semua isi Paket Social Media plus banner dan rekomendasi event di website selama 2 minggu." },
   { q: "Boleh nambah konten satuan?", a: "Boleh. Tambahan 1 Reels Rp100.000, tambahan 1 desain Feed Rp50.000, foto produk mulai Rp300.000, video promosi bisnis mulai Rp500.000, Meta Ads management mulai Rp300.000, dan TikTok management mulai Rp500.000." },

@@ -83,7 +83,7 @@ export default function TeamPage() {
       <Button asChild variant="ghost" className="px-0 text-muted-foreground">
         <Link to="/"><ArrowLeft />Kembali ke Beranda</Link>
       </Button>
-      <img src="/Assets/Logo/nempo-new.webp" alt="Nempo Organizer" className="h-10 w-10 shrink-0 object-contain" />
+      <img src="/Assets/Logo/nempo-new.webp" alt="Nempo Creative Company" className="h-10 w-10 shrink-0 object-contain" />
     </header>
     <section className={`mx-auto flex min-w-0 w-full flex-1 flex-col ${member ? "max-w-[1400px] py-8 sm:py-10" : "max-w-[440px] justify-center py-12 sm:py-20"} px-4 sm:px-6`}>
       <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-lg bg-secondary text-secondary-foreground"><Users size={26} /></div>
@@ -107,6 +107,6 @@ export default function TeamPage() {
         </form>
       </>}
     </section>
-    <footer className="flex items-center justify-between gap-3 border-t border-border px-5 py-5 text-xs text-muted-foreground sm:px-10"><span>Nempo Organizer</span><span>Garut, Jawa Barat</span></footer>
+    <footer className="flex items-center justify-between gap-3 border-t border-border px-5 py-5 text-xs text-muted-foreground sm:px-10"><span>Nempo Creative Company</span><span>Garut, Jawa Barat</span></footer>
   </main>;
 }
